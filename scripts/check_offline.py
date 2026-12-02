@@ -42,7 +42,7 @@ def main() -> None:
             count = connection.execute("SELECT count(*) FROM chunks").fetchone()[0]
             checks.append(("Database integrity", integrity and count > 0, f"chunks={count}"))
             try:
-                from campus_rag.index.hybrid import validate_records
+                from campus_rag.index.hybrid import load_faiss, validate_records
                 with (settings.index_dir / 'records.jsonl').open(encoding='utf-8') as handle:
                     records = [json.loads(line) for line in handle if line.strip()]
                 validate_records(records, connection)
@@ -50,8 +50,10 @@ def main() -> None:
                 vectors = np.load(settings.index_dir / 'vectors.npy', mmap_mode='r')
                 if vectors.shape != (len(records), 512) or not np.isfinite(vectors).all():
                     raise ValueError('索引向量与记录不一致')
+                if settings.dense_backend == 'faiss':
+                    load_faiss(settings.index_dir, vectors)
                 checks.append(('Database/index consistency', True, f'records={len(records)}'))
-            except (OSError, ValueError, KeyError) as exc:
+            except (OSError, ValueError, KeyError, RuntimeError) as exc:
                 checks.append(('Database/index consistency', False, str(exc)))
         finally:
             connection.close()

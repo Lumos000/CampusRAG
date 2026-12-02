@@ -138,6 +138,40 @@ def test_text_invalid_id_cannot_add_model_source(tmp_path):
     assert '凭校园卡入馆' in result.answer
 
 
+@pytest.mark.parametrize(('question','expected'), [
+    ('根据2026年《访客登记办法》，需要携带什么证件？', None),
+    ('依据《校外人员管理办法》，需要携带什么证件？', '访客应携带身份证。'),
+    ('请问校外人员填写《入校登记表》需要携带什么证件？', '访客应携带身份证。'),
+    ('依据《校外人员管理办法》和《访客登记办法》，需要携带什么证件？', None),
+])
+def test_text_fallback_respects_explicit_source_scope(tmp_path, question, expected):
+    evidence = [Evidence('other','校内人员凭校园卡入校。',1,1,'门禁管理办法',
+                         'https://example.edu/staff',published_at='2026-01-01'),
+                Evidence('visitor','访客应携带身份证。',.8,2,'校外人员管理办法',
+                         'https://example.edu/visitor',published_at='2026-01-01')]
+    class Index:
+        def search(self,*args,**kwargs):
+            return evidence
+    class Generator:
+        def generate(self,prompt,**kwargs):
+            assert expected in prompt
+            return '{"sentence_ids":[]}'
+    with Repository(tmp_path/'scoped.db') as repo:
+        repo.initialize()
+        path = tmp_path
+        service = RAGService(Settings(path,path,path,path,path),Index(),Generator(),repo.connection)
+        result = service.answer(question)
+        run = service.run_summary()
+    if expected is None:
+        assert run['status'] == 'refused'
+        assert run['model_call_count'] == 0
+        assert not result.references and not result.evidence
+    else:
+        assert expected in result.answer
+        assert '校园卡' not in result.answer
+        assert len(result.references) == 1 and 'https://example.edu/visitor' in result.references[0]
+
+
 def test_requested_clause_can_continue_in_adjacent_chunk(tmp_path):
     class Index:
         def search(self,*a,**k):return [Evidence('first','第九条 可放宽要求。\n第 十 条 不得申请的情形：',1,doc,'申请办法','https://example.edu/rule',chunk_id='first')]

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CampusRAG 校园资料问答</title>
+  <style>
+    :root { color-scheme: light; font: 16px/1.65 system-ui, "Microsoft YaHei", sans-serif; color: #202e2c; background: #f4f3ed; }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    header { padding: 2.1rem max(1.4rem, calc((100vw - 76rem) / 2)); background: #15382f; color: #fffdf4; }
+    h1, h2, h3, p { margin: 0; }
+    h1 { font-size: clamp(1.6rem, 4vw, 2.5rem); line-height: 1.25; }
+    h1 small { display: block; color: #bfdbcb; font-size: 1rem; letter-spacing: .06em; margin-top: .5rem; }
+    h2 { font-size: 1.25rem; }
+    h3 { font-size: 1rem; }
+    main { max-width: 79rem; padding: 1.5rem; margin: auto; display: grid; gap: 1.5rem; grid-template-columns: minmax(13rem, 20%) minmax(0, 1fr); }
+    aside, .workspace { background: #fff; border: 1px solid #dbe2d7; border-radius: .85rem; padding: 1.25rem; }
+    aside { align-self: start; }
+    .workspace { min-height: 30rem; display: flex; flex-direction: column; gap: 1rem; }
+    .buttons, .toolbar, .metrics { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; }
+    .buttons { margin-top: .85rem; }
+    .toolbar { justify-content: space-between; }
+    .status, .metrics { color: #4c675c; font-size: .9rem; }
+    button, select, textarea { font: inherit; }
+    button { border: 1px solid #b8c8ba; background: #fff; color: #22483a; border-radius: .5rem; padding: .35rem .7rem; cursor: pointer; }
+    button[type=submit] { background: #20624c; color: #fff; border-color: #20624c; padding-inline: 1rem; }
+    button:disabled { opacity: .5; cursor: default; }
+    :focus-visible { outline: 3px solid #b4660d; outline-offset: 2px; }
+    select, textarea { width: 100%; border: 1px solid #aebfb2; border-radius: .5rem; background: #fff; color: inherit; padding: .5rem; }
+    select { margin-top: .6rem; }
+    label { font-weight: 600; }
+    form { margin-top: auto; padding-top: 1rem; border-top: 1px solid #dfe7dd; }
+    textarea { display: block; margin: .3rem 0 .65rem; min-height: 5rem; resize: vertical; }
+    #messages { display: grid; gap: 1.25rem; }
+    article { border-top: 1px solid #dfe7dd; padding-top: .9rem; display: grid; gap: .65rem; min-width: 0; }
+    .question { background: #eaf3eb; border-radius: .5rem; padding: .65rem .85rem; font-weight: 600; }
+    .answer { padding-inline: .25rem; }
+    .plain, pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+    details { border: 1px solid #dbe2d7; border-radius: .45rem; padding: .45rem .7rem; }
+    summary { cursor: pointer; font-weight: 600; color: #275844; }
+    details p, details pre { margin-top: .55rem; }
+    pre { font-size: .86rem; }
+    a { color: #1c624b; text-underline-offset: .13em; }
+    .error { color: #9c3819; min-height: 1.65em; }
+    @media (max-width: 650px) { main { padding: .85rem; grid-template-columns: 1fr; gap: .85rem; } header { padding: 1.4rem; } }
+  </style>
+  <script src="/demo.js" defer></script>
+</head>
+<body>
+  <header><h1>CampusRAG <small>南邮公开资料 · 本地问答</small></h1></header>
+  <main>
+    <aside aria-labelledby="session-title">
+      <h2 id="session-title">会话</h2>
+      <select id="sessions" aria-label="切换会话"><option value="">独立问答</option></select>
+      <div class="buttons">
+        <button type="button" id="create">新建</button>
+        <button type="button" id="delete" disabled>删除</button>
+      </div>
+    </aside>
+    <section class="workspace" aria-labelledby="messages-title">
+      <div class="toolbar"><h2 id="messages-title">问答</h2><p id="status" class="status" role="status"></p></div>
+      <section id="messages" aria-label="问答消息" aria-live="polite"></section>
+      <form id="ask">
+        <label for="question">问题</label>
+        <textarea id="question" required maxlength="8000" placeholder="例如：按《本科学生奖学金评定办法》，综合一等奖与二等奖相差多少元？"></textarea>
+        <button type="submit" id="send">提问</button>
+        <p id="error" class="error plain" role="alert"></p>
+      </form>
+    </section>
+  </main>
+</body>
+</html>

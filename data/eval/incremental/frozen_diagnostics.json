@@ -1,0 +1,129 @@
+{
+  "split": "frozen",
+  "frozen_on": "2026-12-02",
+  "description": "按公开原文在首次模型运行前冻结。candidate_group 是预设行为，入组结果在运行后评价，保留未达到预期的题目。",
+  "cases": [
+    {
+      "id": "FR01",
+      "candidate_group": "rewrite",
+      "task": "事实",
+      "question": "我想了解一下，请问办理“科研立项”前做科技查新，主要能了解哪些国内外研究信息？",
+      "answer_points": "现有技术水平、研究方向、开发深度和广度、已解决和尚未解决的问题",
+      "required_evidence": [
+        {
+          "title": "科技查新",
+          "url": "http://lib.njupt.edu.cn/2011/0601/c1411a20610/page.htm",
+          "content_key": "428afdc71824e46cce0ab027a1c01c4281ce6b33dfc6a19af96ba2b703c2f28c",
+          "excerpt": "研究方向、开发的深度和广度，已解决和尚未解决的问题"
+        }
+      ]
+    },
+    {
+      "id": "FR02",
+      "candidate_group": "rewrite",
+      "task": "事实",
+      "question": "麻烦帮我查一下，学校的“校内SPOC”在线学习流程分别适用于哪两种入口？",
+      "answer_points": "网页和 APP",
+      "required_evidence": [
+        {
+          "title": "学生如何通过进入校内SPOC平台进行在线学习？",
+          "url": "http://jwc.njupt.edu.cn/2018/1016/c1768a135398/page.htm",
+          "content_key": "dc7cfea47b0536974d3c1589d7edf53c8d289b4cab34edc3a58f5ab04725a3ce",
+          "excerpt": "通过网页及APP进入校内SPOC学习的流程"
+        }
+      ]
+    },
+    {
+      "id": "FP01",
+      "candidate_group": "partial",
+      "task": "列举或跨来源",
+      "question": "《国家自然科学基金资助项目资金管理办法》《国家重点研发计划资金管理办法》分别如何表述中央财政资金来源与重点专项、项目、课题之间的层级？",
+      "answer_points": "自然科学基金项目资金列入中央财政预算；重点专项下设项目，项目可下设课题",
+      "required_evidence": [
+        {
+          "title": "财政部 国家自然科学基金委员会关于印发《国家自然科学基金资助项目资金管理办法》的通知（财教〔2021〕177号）",
+          "url": "https://cwc.njupt.edu.cn/_upload/article/files/8b/8f/e5cc89fd474f8be72355bee53767/e640f74a-319b-4ba5-8839-fe72e80dc8b8.docx",
+          "content_key": "90be8d2300f24bbc80c403859b40248c33fc3035f3716baf9fc35f4a87d06ae8",
+          "excerpt": "将项目资金列入中央财政预算"
+        },
+        {
+          "title": "财政部 科技部关于印发《国家重点研发计划资金管理办法》的通知（财教〔2021〕178号）",
+          "url": "https://cwc.njupt.edu.cn/_upload/article/files/90/11/1f82a1da4254a63facf87880cfbe/7e48ae20-98b4-4e90-8411-fd35120941bc.docx",
+          "content_key": "e4fe2f8ab7c192136fc63e5f3804d7cc9e206e627705c1e291605528557bd318",
+          "excerpt": "重点专项下设项目，项目可根据自身特点和需要下设课题"
+        }
+      ]
+    },
+    {
+      "id": "FP02",
+      "candidate_group": "partial",
+      "task": "列举或跨来源",
+      "question": "《江苏省科技计划专项资金管理办法》《江苏省科技计划项目经费审计实施办法》分别列出的资金管理原则和项目经费审计的主要类型有哪些？",
+      "answer_points": "突出重点、分类支持、科学管理、注重绩效；结题验收审计、经费使用调查审计",
+      "required_evidence": [
+        {
+          "title": "江苏省科技计划专项资金管理办法（苏财规〔2023〕1号）",
+          "url": "https://cwc.njupt.edu.cn/_upload/article/files/6e/02/4a4a8f8244bbb7c959fb5a101ff8/3efd9fa3-0e38-4f2c-b2dc-e2871abd5ce9.docx",
+          "content_key": "d6b11025f72fd1668605e455ac033553e5fbac6dc025d7b96fd0882db8726218",
+          "excerpt": "突出重点、分类支持、科学管理、注重绩效"
+        },
+        {
+          "title": "《江苏省科技计划项目经费审计实施办法》（苏科技规〔2022〕2号）",
+          "url": "https://cwc.njupt.edu.cn/_upload/article/files/d8/7f/f7e966ca402a8ce3aa8e62a60802/18fb0e92-fb72-49ea-af38-016e9a1ce507.pdf",
+          "content_key": "7bbae3ea2650137ab3946b6c243d169f01c97862479c82f7b8128d4e47395fa1",
+          "excerpt": "科技计划项目结题验收审计、项目经费使用调查审计"
+        }
+      ]
+    },
+    {
+      "id": "FS01",
+      "candidate_group": "sufficient",
+      "task": "事实",
+      "question": "南邮开在省级平台的在线课是否给校外学生颁发证书？可以提供什么证明？",
+      "answer_points": "不提供证书，可以开具具有南京邮电大学教务处公章的证明",
+      "required_evidence": [
+        {
+          "title": "我校在省级平台上开设的课程是否对校外学生提供证书？",
+          "url": "http://jwc.njupt.edu.cn/2018/1016/c1768a135386/page.htm",
+          "content_key": "ca804f4ee3100752ddb72b0109ce3a089bd1b6c85df17a27f518e8ef15e6dabb",
+          "excerpt": "不提供证书，可以开具具有南京邮电大学教务处公章的证明"
+        }
+      ]
+    },
+    {
+      "id": "FS02",
+      "candidate_group": "sufficient",
+      "task": "事实",
+      "question": "《南京邮电大学校级自然科学基金管理办法》第三条如何规定研究期限？",
+      "answer_points": "三年",
+      "required_evidence": [
+        {
+          "title": "校发〔2021〕89 号-关于印发《南京邮电大学校级自然科学基金管 理办法（修订）》的通知",
+          "url": "https://cwc.njupt.edu.cn/_upload/article/files/ae/b0/4eafecb142149e60447778629c1e/270b7ee0-4db7-439a-9118-8f443fd94a66.pdf",
+          "content_key": "38aeeeed6cad133a5bd5b1f44f1ff3bb52d1d7667a9e72801f54229c1c61a258",
+          "excerpt": "校级自然科学基金的研究期限为三年"
+        }
+      ]
+    },
+    {
+      "id": "FA01",
+      "candidate_group": "absent",
+      "task": "拒答",
+      "question": "根据2019年《图书馆关于UPS设备升级维护的通知》，施工停电期间暂停哪些线上服务？",
+      "answer_points": "拒答并说明语料中缺少指定年份的资料",
+      "required_evidence": [],
+      "absent_source": "图书馆关于UPS设备升级维护的通知",
+      "matching_year_documents": 0
+    },
+    {
+      "id": "FA02",
+      "candidate_group": "absent",
+      "task": "拒答",
+      "question": "根据2020年《网上预约报账系统操作指南》，项目授权应从哪一页进入？",
+      "answer_points": "拒答并说明语料中缺少指定年份的资料",
+      "required_evidence": [],
+      "absent_source": "网上预约报账系统操作指南",
+      "matching_year_documents": 0
+    }
+  ]
+}

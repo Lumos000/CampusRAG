@@ -13,6 +13,9 @@
   "dense_top_k": 40,
   "fusion_top_k": 25,
   "rerank_top_k": 8,
+  "dense_backend": "numpy",
+  "agentic_retrieval": false,
+  "agent_model_control": false,
   "max_context_tokens": 7168,
   "max_new_tokens": 512,
   "field_units": {

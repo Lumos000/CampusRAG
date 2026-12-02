@@ -12,6 +12,7 @@ from campus_rag.index.bm25 import BM25Index
 from campus_rag.types import Evidence
 from campus_rag.tools.temporal import matches_period, question_periods
 from campus_rag.ingest.navigation import navigation_chunk
+from campus_rag.runs import file_sha256
 
 
 def validate_records(records, connection):
@@ -33,11 +34,28 @@ class HybridIndex:
         self.vectors = _normalize(vectors) if vectors is not None else None
         self.embedder = embedder
         self.reranker = reranker
+        self.faiss_index = None
         self.navigation_tables = {r.get('table_id') for r in records if r.get('table_id') is not None and navigation_chunk(r['text'])}
+        self.document_titles = sorted({r.get('title','') for r in records})
+
+    def declared_title(self, query, periods):
+        """Bind an unquoted document header only when its year and title resolve uniquely."""
+        if '《' in query or len(periods) != 1:
+            return None
+        head = re.match(r'^(?:请问|按|根据|依据|参照|依照)?\s*([^，,。？?]{6,80}?(?:章程|办法|规定|指南|通知))(?=中|内|[，,：:]|规定)', query)
+        if not head or periods[0] not in head[1]:
+            return None
+        def normalize(title):
+            return re.sub(r'20\d{2}年(?:的)?', '', re.sub(r'\s+', '', title)).removeprefix('南京邮电大学')
+        match = normalize(head[1])
+        titles = [title for title in self.document_titles if matches_period(title, None, periods)
+                  and normalize(title) == match]
+        return titles[0] if len(titles) == 1 else None
 
     @classmethod
     def load(cls, index_dir: str | Path, embedding_model: str | Path, reranker_model: str | Path | None = None,
-             database_path: str | Path | None = None):
+             database_path: str | Path | None = None, *, dense_backend='numpy', device=None,
+             use_dense=True):
         directory = Path(index_dir)
         with (directory / 'records.jsonl').open(encoding='utf-8') as handle:
             records = [json.loads(line) for line in handle if line.strip()]
@@ -47,13 +65,18 @@ class HybridIndex:
         if database_path is not None:
             with closing(sqlite3.connect(Path(database_path).resolve().as_uri() + '?mode=ro', uri=True)) as connection:
                 validate_records(records, connection)
-        embedder = LocalEmbedder(embedding_model)
-        reranker = LocalReranker(reranker_model) if reranker_model and Path(reranker_model).exists() else None
-        return cls(records, vectors, embedder, reranker)
+        faiss_index = load_faiss(directory, vectors) if dense_backend == 'faiss' else None
+        device_options = {} if device is None else {'device': device}
+        embedder = LocalEmbedder(embedding_model, **device_options) if use_dense else None
+        reranker = LocalReranker(reranker_model, **device_options) if reranker_model and Path(reranker_model).exists() else None
+        index = cls(records, vectors, embedder, reranker)
+        index.faiss_index = faiss_index
+        return index
 
     def search(
         self, query: str, bm25_top_k: int = 40, dense_top_k: int = 40,
         fusion_top_k: int = 25, final_top_k: int = 8, mode: str = "rerank", time_range=None,
+        source_titles=(),
     ) -> list[Evidence]:
         if mode not in {"bm25", "dense", "hybrid", "rerank"}:
             raise ValueError(f"不支持的检索模式：{mode}")
@@ -64,16 +87,26 @@ class HybridIndex:
         # A topic word is not a document boundary. Only explicitly quoted,
         # resolvable source names may constrain the search domain.
         titles = [re.sub(r'\s+','',s) for s in re.findall(r'《([^》]+)》',query)]
+        declared = self.declared_title(query, periods) if not titles else None
         title_matches = [{i for i in eligible
                           if title in re.sub(r'\s+','',self.records[i].get('title',''))} for title in titles]
         named = set().union(*title_matches) if title_matches and all(title_matches) else None
         allowed = eligible if named is None else eligible & named
+        if declared:
+            allowed = {i for i in allowed if self.records[i].get('title') == declared}
+        if source_titles:
+            focus = {re.sub(r'\s+', '', title) for title in source_titles}
+            if not focus <= set(titles):
+                raise ValueError('补检来源必须来自原问题指定的资料')
+            allowed = {i for i in allowed if any(
+                title in re.sub(r'\s+', '', self.records[i].get('title', '')) for title in focus)}
         if not allowed:
             return []
-        bm25 = [(i,s) for i,s in self.bm25.search(query, len(self.records)) if i in allowed][:bm25_top_k]
-        dense = self._dense_search(query, dense_top_k, allowed)
+        if mode != "dense":
+            bm25 = [(i,s) for i,s in self.bm25.search(query, len(self.records)) if i in allowed][:bm25_top_k]
         if mode == "bm25":
             return [self._evidence(index, score) for index, score in bm25[:final_top_k]]
+        dense = self._dense_search(query, dense_top_k, allowed)
         if mode == "dense":
             return [self._evidence(index, score) for index, score in dense[:final_top_k]]
         fused = reciprocal_rank_fusion([bm25, dense], k=60)[:fusion_top_k]
@@ -88,9 +121,26 @@ class HybridIndex:
         return [self._evidence(index, score) for index, score in ranked]
 
     def _dense_search(self, query: str, top_k: int, allowed=None) -> list[tuple[int, float]]:
-        if self.embedder is None or self.vectors is None or not len(self.vectors):
+        if self.embedder is None or self.vectors is None or not len(self.vectors) or top_k <= 0 or allowed == set():
             return []
         vector = _normalize(self.embedder.encode_queries([query]))[0]
+        return self.search_vector(vector, top_k, allowed)
+
+    def search_vector(self, vector, top_k, allowed=None):
+        if top_k <= 0 or not len(self.vectors) or allowed == set():
+            return []
+        faiss_index = self.faiss_index
+        if faiss_index is not None:
+            params = None
+            if allowed is not None and len(allowed) < len(self.vectors):
+                faiss = _faiss()
+                indices = np.asarray(sorted(allowed), dtype=np.int64)
+                selector = faiss.IDSelectorBatch(indices)
+                params = faiss.SearchParameters(sel=selector)
+            count = len(self.vectors) if allowed is None else len(allowed)
+            scores, ids = faiss_index.search(np.ascontiguousarray(vector[None], dtype=np.float32),
+                                            min(top_k, count), params=params)
+            return [(int(i), float(s)) for i, s in zip(ids[0], scores[0]) if i >= 0]
         scores = self.vectors @ vector
         if allowed is not None:
             mask = np.zeros(len(scores), dtype=bool)
@@ -119,10 +169,10 @@ def reciprocal_rank_fusion(result_lists: list[list[tuple[int, float]]], k: int =
 
 
 class LocalEmbedder:
-    def __init__(self, model_path: str | Path):
+    def __init__(self, model_path: str | Path, device=None):
         from sentence_transformers import SentenceTransformer
 
-        self.model = SentenceTransformer(str(model_path), local_files_only=True)
+        self.model = SentenceTransformer(str(model_path), local_files_only=True, device=device)
 
     def encode_documents(self, texts: list[str]) -> np.ndarray:
         return np.asarray(self.model.encode(texts, normalize_embeddings=True, show_progress_bar=True))
@@ -133,16 +183,17 @@ class LocalEmbedder:
 
 
 class LocalReranker:
-    def __init__(self, model_path: str | Path):
+    def __init__(self, model_path: str | Path, device=None):
         from sentence_transformers import CrossEncoder
 
-        self.model = CrossEncoder(str(model_path), local_files_only=True, max_length=512)
+        self.model = CrossEncoder(str(model_path), local_files_only=True, max_length=512, device=device)
 
     def score(self, query: str, passages: list[str]) -> np.ndarray:
-        return np.asarray(self.model.predict([(query, passage) for passage in passages], batch_size=4))
+        return np.asarray(self.model.predict([(query, passage) for passage in passages], batch_size=4,
+                                            show_progress_bar=False))
 
 
-def build_index(records: list[dict], index_dir: str | Path, embedding_model: str | Path) -> None:
+def build_index(records: list[dict], index_dir: str | Path, embedding_model: str | Path, *, dense_backend='numpy') -> None:
     directory = Path(index_dir)
     directory.mkdir(parents=True, exist_ok=True)
     with (directory / "records.jsonl").open("w", encoding="utf-8") as handle:
@@ -151,6 +202,52 @@ def build_index(records: list[dict], index_dir: str | Path, embedding_model: str
     embedder = LocalEmbedder(embedding_model)
     vectors = embedder.encode_documents([record["text"] for record in records])
     np.save(directory / "vectors.npy", vectors)
+    if dense_backend == 'faiss':
+        build_faiss(directory)
+
+
+def _faiss():
+    try:
+        import faiss
+    except ImportError as exc:
+        raise RuntimeError('FAISS 后端需要安装 faiss-cpu') from exc
+    return faiss
+
+
+def _index_manifest(directory, vectors):
+    files = {}
+    for name in ('records.jsonl', 'vectors.npy', 'dense.faiss'):
+        files[name] = file_sha256(directory / name)
+    return {'count': len(vectors), 'dimension': vectors.shape[1], 'sha256': files}
+
+
+def build_faiss(directory):
+    faiss = _faiss()
+    directory = Path(directory)
+    vectors = np.load(directory / 'vectors.npy', allow_pickle=False)
+    with (directory / 'records.jsonl').open(encoding='utf-8') as stream:
+        count = sum(bool(line.strip()) for line in stream)
+    if vectors.shape != (count, 512) or not count or not np.isfinite(vectors).all():
+        raise ValueError('FAISS 构建要求配套的 BGE 向量与记录')
+    index = faiss.IndexFlatIP(vectors.shape[1])
+    index.add(np.ascontiguousarray(_normalize(vectors)))
+    faiss.write_index(index, str(directory / 'dense.faiss'))
+    (directory / 'dense.faiss.json').write_text(
+        json.dumps(_index_manifest(directory, vectors), indent=2), encoding='utf-8')
+
+
+def load_faiss(directory, vectors):
+    faiss = _faiss()
+    try:
+        manifest = json.loads((directory / 'dense.faiss.json').read_text(encoding='utf-8'))
+        if manifest != _index_manifest(directory, vectors):
+            raise ValueError('清单哈希不匹配')
+        index = faiss.read_index(str(directory / 'dense.faiss'))
+        if not isinstance(index, faiss.IndexFlatIP) or (index.ntotal, index.d) != vectors.shape:
+            raise ValueError('索引类型或形状不匹配')
+    except (OSError, ValueError, RuntimeError) as exc:
+        raise ValueError('FAISS 索引缺失或与记录和向量不匹配，请重建 FAISS 派生索引') from exc
+    return index
 
 
 def _normalize(vectors: np.ndarray | None) -> np.ndarray | None:

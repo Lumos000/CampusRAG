@@ -1,0 +1,207 @@
+{
+  "description": "六组开发回归，共18轮。每组开始时创建新会话。",
+  "dialogues": [
+    {
+      "id": "M01",
+      "split": "regression",
+      "focus": "追问和时长覆盖",
+      "turns": [
+        {
+          "question": "按2024年《本科学生勤工助学管理办法》的校内最低小时酬金标准，完成12小时工作，最低酬金合计多少元？只作标准乘工时的计算。",
+          "value": "288",
+          "unit": "元",
+          "source": "勤工助学管理办法"
+        },
+        {
+          "question": "该办法按校内最低小时酬金标准，完成6小时工作，最低酬金合计多少元？只作标准乘工时的计算。",
+          "value": "144",
+          "unit": "元",
+          "source": "勤工助学管理办法",
+          "history": true
+        },
+        {
+          "question": "该办法规定，学生勤工助学时间一般每周与每月各不得超过多少小时？",
+          "expected": "每周8小时和每月40小时",
+          "source": "勤工助学管理办法",
+          "history": true,
+          "outputs": [
+            {
+              "period": "周",
+              "value": "8",
+              "unit": "小时"
+            },
+            {
+              "period": "月",
+              "value": "40",
+              "unit": "小时"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "M02",
+      "split": "regression",
+      "focus": "年份替换后重新选源",
+      "turns": [
+        {
+          "question": "2026年南京邮电大学普通本科招生章程中，普通艺术类专业每生每年学费预收是多少元？只取基础标准。",
+          "value": "6800",
+          "source": "2026年普通本科招生章程",
+          "unit": "元",
+          "answer_contains": [
+            "6800元/生·年"
+          ]
+        },
+        {
+          "question": "那2025年呢？",
+          "value": "6800",
+          "source": "2025年普通本科招生章程",
+          "history": true,
+          "unit": "元",
+          "answer_contains": [
+            "6800元/生·年"
+          ]
+        },
+        {
+          "question": "2026年普通本科招生章程中，是否对符合条件且服从调剂的平行志愿考生承诺进档不退档？",
+          "expected": "引用2026年章程中的全部适用条件",
+          "source": "2026年普通本科招生章程",
+          "answer_contains": [
+            "服从调剂",
+            "不退档"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "M03",
+      "split": "regression",
+      "focus": "切换话题",
+      "turns": [
+        {
+          "question": "《入馆须知》允许电子校友卡持有人借还图书吗？",
+          "expected": "无借还权限",
+          "source": "入馆须知",
+          "answer_contains": [
+            "不具有图书借还权限"
+          ]
+        },
+        {
+          "question": "该规定对馆内拍照和摄像作了什么要求？",
+          "expected": "须经图书馆同意",
+          "source": "入馆须知",
+          "history": true,
+          "answer_contains": [
+            "拍照",
+            "摄像须经图书馆同意"
+          ]
+        },
+        {
+          "question": "另外想问《本科教材供应管理办法》中校内培训班预订教材后，由谁负责费用和保管？",
+          "expected": "举办单位负责",
+          "source": "本科教材供应管理办法",
+          "answer_contains": [
+            "费用和教材保管均由举办单位负责"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "M04",
+      "split": "regression",
+      "focus": "多来源后指代不明确",
+      "turns": [
+        {
+          "question": "《共进电子奖学金》《华为奖学金》的参评对象各是什么？",
+          "expected": "两份公开文件各自的在读范围",
+          "sources": [
+            "共进电子奖学金",
+            "华为奖学金"
+          ],
+          "answer_contains": [
+            "优秀研究生和本科生",
+            "在读"
+          ]
+        },
+        {
+          "question": "该办法的奖励金额是多少元？",
+          "status": "refused"
+        },
+        {
+          "question": "《共进电子奖学金》中，本科生每人每学年的奖励标准是多少元？",
+          "value": "8000",
+          "source": "共进电子奖学金",
+          "unit": "元/人",
+          "answer_contains": [
+            "8000元/人·学年"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "M05",
+      "split": "regression",
+      "focus": "当前条件优先，引用仍需重新检索",
+      "turns": [
+        {
+          "question": "《本科生学籍管理办法（修订）》中，新生保留入学资格期间有学籍吗？",
+          "expected": "不具有学籍",
+          "source": "本科生学籍管理办法",
+          "answer_contains": [
+            "不具有学籍"
+          ]
+        },
+        {
+          "question": "该办法对应征入伍的高校新生，是否允许退役后两年内办理相关入学手续？",
+          "expected": "退役后2年内及适用条件",
+          "source": "本科生学籍管理办法",
+          "history": true,
+          "answer_contains": [
+            "退役后2年内",
+            "通知书"
+          ]
+        },
+        {
+          "question": "《学生修读辅修专业管理办法》中，辅修专业和主修专业可以属于同一学科吗？",
+          "expected": "是不同学科的跨学科专业",
+          "source": "学生修读辅修专业管理办法",
+          "answer_contains": [
+            "不同于学生主修专业所属学科"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "M06",
+      "split": "regression",
+      "focus": "新会话不得继承旧会话",
+      "turns": [
+        {
+          "question": "《捐赠指南》中，带有名人批注的图书是否一律不入藏？",
+          "expected": "名人批注不受该限制",
+          "source": "捐赠指南",
+          "answer_contains": [
+            "名人批注",
+            "不受此限"
+          ]
+        },
+        {
+          "question": "该办法允许带来有收藏价值的手稿吗？",
+          "expected": "符合条件的有收藏价值的手稿可入藏",
+          "source": "捐赠指南",
+          "history": true,
+          "answer_contains": [
+            "有收藏价值的手稿"
+          ]
+        },
+        {
+          "question": "该办法允许带来有收藏价值的手稿吗？",
+          "status": "refused",
+          "new_session": true
+        }
+      ]
+    }
+  ],
+  "split": "regression"
+}

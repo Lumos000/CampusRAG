@@ -69,6 +69,47 @@ def test_academic_numeric_filters_reject_mixed_units(academic_table, threshold_u
         assert '单位' in result.error
 
 
+@pytest.mark.parametrize('agentic', [False, True])
+def test_same_source_comparison_completes_a_missing_table(academic_table, tmp_path, agentic):
+    repo, tid, _ = academic_table
+    doc = repo.connection.execute('SELECT doc_id FROM tables WHERE id=?', (tid,)).fetchone()[0]
+    repo.add_chunks([Chunk('academic-table', doc, '课程甲为2学分，课程乙为3学分。', '', 30,
+                           kind='table', table_id=tid)])
+    body = Evidence('academic-body', '见课程安排。', 1., doc, '课程安排', 'https://example.edu/curriculum')
+
+    class Index:
+        def search(self, *args, **kwargs):
+            return [body]
+
+    settings = Settings(tmp_path,tmp_path,tmp_path,tmp_path,tmp_path,agentic_retrieval=agentic)
+    service = RAGService(settings,Index(),None,repo.connection)
+    answer = service.answer('课程甲和课程乙的学分相差多少？')
+    assert answer.calculation.ok and answer.calculation.value == 1
+    assert answer.calculation.unit == '学分' and len(answer.references) == 1
+    run = service.run_summary()
+    assert run['table_completion']['table_id'] == tid
+    assert run['retrieval_rounds'] == 1 and run['model_call_count'] == 0
+
+
+def test_same_source_comparison_requires_a_common_scope_and_agreeing_values(academic_table, tmp_path):
+    repo, tid, _ = academic_table
+    doc = repo.connection.execute('SELECT doc_id FROM tables WHERE id=?', (tid,)).fetchone()[0]
+    other = repo.add_document(SourceDocument('校外课程安排', 'https://example.edu/other'))
+    first = Evidence('first', '见课程表。', 1., doc, '课程安排', 'https://example.edu/curriculum')
+    second = Evidence('second', '见课程表。', .8, other, '校外课程安排', 'https://example.edu/other')
+    table = ParsedTable('校外课程安排', ['课程名称', '学分'], [['课程甲', '2'], ['课程乙', '4']])
+    other_id = repo.add_table(other,table,[[normalize_cell(value) for value in row] for row in table.rows])
+    repo.add_chunks([Chunk('academic-table',doc,'课程甲为2学分，课程乙为3学分。','',30,kind='table',table_id=tid),
+                     Chunk('other-table',other,'课程甲为2学分，课程乙为4学分。','',30,kind='table',table_id=other_id)])
+    service = RAGService(Settings(tmp_path,tmp_path,tmp_path,tmp_path,tmp_path),None,None,repo.connection)
+    assert service._complete_table_difference('课程甲和课程乙的学分相差多少？',[],[first,second]) is None
+    assert service._complete_table_difference('根据《校外课程安排》，课程甲和课程乙的学分相差多少？',
+                                              [],[first]) is None
+    assert service._complete_table_difference('课程甲、课程乙和课程丙的学分相差多少？',[],[first]) is None
+    assert service._complete_table_difference('课程甲和课程乙实际获得的学分相差多少？',[],[first]) is None
+    assert service._complete_table_difference('课程甲和课程乙的学分相差多少？',[],[]) is None
+
+
 @pytest.mark.parametrize('unit,expected', [('学分', 5), ('学时', 80)])
 def test_named_academic_document_supplies_its_missing_table(academic_table, unit, expected):
     repo, tid, columns = academic_table

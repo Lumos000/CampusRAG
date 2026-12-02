@@ -1,12 +1,14 @@
 from __future__ import annotations
 
 from typing import Any
+from time import perf_counter
+from functools import wraps
 
 from typing_extensions import TypedDict
 
 from langgraph.graph import END, START, StateGraph
 
-from campus_rag.types import AnswerResult, Evidence, QueryPlan
+from campus_rag.types import AnswerResult, CalculationResult, Evidence, QueryPlan
 
 
 class RAGState(TypedDict, total=False):
@@ -26,17 +28,39 @@ class RAGState(TypedDict, total=False):
     diagnostic: dict[str, Any]
     result: AnswerResult
     next: str
+    lookup_prepared: bool
+    numeric_prepared: bool
+    table_difference: tuple[Evidence, QueryPlan, CalculationResult] | None
+
+
+def observed_node(service, name, node):
+    @wraps(node)
+    def run(state: RAGState):
+        start = perf_counter()
+        entry = {'name': name}
+        service.last_diagnostics['nodes'].append(entry)
+        try:
+            update = node(state)
+            entry['next'] = update.get('next', END)
+            return update
+        except Exception as exc:
+            entry['error'] = type(exc).__name__
+            raise
+        finally:
+            entry['seconds'] = perf_counter() - start
+    return run
 
 
 def build_workflow(service):
     """Compile the offline workflow; domain operations remain on the service."""
     graph = StateGraph(RAGState)
-    for name in ('retrieve', 'route', 'text', 'prepare_numeric', 'plan', 'execute'):
-        graph.add_node(name, getattr(service, '_'+name+'_node'))
+    for name in ('retrieve', 'route', 'check_evidence', 'text', 'prepare_numeric', 'plan', 'execute'):
+        graph.add_node(name, observed_node(service, name, getattr(service, '_'+name+'_node')))
     graph.add_edge(START, 'retrieve')
     destinations = {
-        'retrieve': ('route',),
-        'route': ('text', 'prepare_numeric'),
+        'retrieve': ('route', 'check_evidence'),
+        'route': ('text', 'prepare_numeric', 'check_evidence'),
+        'check_evidence': ('text', 'prepare_numeric'),
         'prepare_numeric': ('plan',),
         'plan': ('plan', 'execute'),
         'execute': ('plan',),

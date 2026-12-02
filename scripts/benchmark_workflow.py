@@ -49,10 +49,12 @@ def metrics(rows):
 def main():
     parser = argparse.ArgumentParser(description='真实本地模型的原流程 / LangGraph 配对性能对比')
     parser.add_argument('--input', type=Path, default=ROOT/'data/eval/campus_public/questions.csv')
+    parser.add_argument('--config', type=Path)
     parser.add_argument('--output-dir', type=Path, required=True)
     parser.add_argument('--baseline-ref', default='HEAD')
     parser.add_argument('--repeats', type=int, default=2)
     parser.add_argument('--limit', type=int, default=0, help='0 表示完整题集')
+    parser.add_argument('--full-diagnostics', action='store_true', help='记录原始诊断以核对模型输入和计划')
     args = parser.parse_args()
     if args.repeats < 1 or args.limit < 0:
         parser.error('repeats 必须为正数，limit 不能为负数')
@@ -76,6 +78,7 @@ def main():
     from campus_rag.index import HybridIndex
     from campus_rag.rag.generator import TransformersGenerator
     from campus_rag.rag.service import RAGService
+    from campus_rag.runs import run_manifest
     import sqlite3
 
     def git(*arguments):
@@ -95,12 +98,13 @@ def main():
         questions = questions[:args.limit]
     if not questions:
         raise ValueError('题集不能为空')
-    settings = load_settings()
+    settings = load_settings(args.config)
     if not torch.cuda.is_available():
         raise RuntimeError('本次 GPU 对比要求 CUDA 可用')
     print('Loading local retrieval models and index', flush=True)
     start = time.perf_counter()
-    index = HybridIndex.load(settings.index_dir, settings.embedding_model, settings.reranker_model, settings.database_path)
+    index = HybridIndex.load(settings.index_dir, settings.embedding_model, settings.reranker_model,
+                             settings.database_path, dense_backend=settings.dense_backend)
     torch.cuda.synchronize()
     index_load_seconds = time.perf_counter()-start
     print('Loading local generator and planner adapter', flush=True)
@@ -117,6 +121,7 @@ def main():
         init_seconds[name] = time.perf_counter()-start
 
     manifest = {
+        'resources':run_manifest(settings, args.input),
         'baseline_ref': baseline_ref, 'baseline_service_sha256': digest(baseline_source),
         'current_source_sha256': {str(path.relative_to(ROOT)):digest(path.read_bytes())
             for path in [ROOT/'src/campus_rag/rag/service.py', ROOT/'src/campus_rag/rag/workflow.py',
@@ -156,6 +161,7 @@ def main():
                 for number, question in enumerate(questions,1):
                     order = ['baseline','langgraph'] if (repeat+number)%2 else ['langgraph','baseline']
                     for name in order:
+                        service = services[name]
                         calls.clear()
                         torch.manual_seed(0)
                         torch.cuda.synchronize()
@@ -163,17 +169,23 @@ def main():
                         start = time.perf_counter()
                         error, result = None, None
                         try:
-                            result = services[name].answer(question)
+                            result = service.answer(question)
                         except Exception as exc:
                             error = {'type':type(exc).__name__, 'message':str(exc)}
                         torch.cuda.synchronize()
+                        elapsed = time.perf_counter()-start
+                        details = service.last_diagnostics
+                        if not args.full_diagnostics:
+                            details = (service.run_summary() if hasattr(service,'run_summary') else
+                                       {key:details.get(key) for key in
+                                        ('route','retrieved','refusal_reason','execution_ok','citations')})
                         row = {'workflow':name,'repeat':repeat+1,'number':number,'question':question,
-                               'seconds':time.perf_counter()-start,
+                               'seconds':elapsed,
                                'peak_allocated_mib':torch.cuda.max_memory_allocated()/2**20,
                                'peak_reserved_mib':torch.cuda.max_memory_reserved()/2**20,
                                'model_calls':list(calls),'error':error,
                                'result':serializable(asdict(result)) if result else None,
-                               'diagnostics':serializable(services[name].last_diagnostics)}
+                               'diagnostics':serializable(details)}
                         rows.append(row)
                         stream.write(json.dumps(row,ensure_ascii=False)+'\n')
                         stream.flush()

@@ -28,6 +28,7 @@ def question_quantities(question: str, unit: str) -> list[dict]:
 
 
 def asks_total(question: str) -> bool:
+    question = re.sub(r'《[^》]+》', '', question)
     return bool(re.search(r'共需|共计|合计|总计|总额|总共|一共|总金额|共.*多少元',question))
 
 

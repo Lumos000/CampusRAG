@@ -62,7 +62,8 @@ def main():
         raise RuntimeError('Network disabled during model comparison')
     socket.socket.connect = denied
     socket.socket.connect_ex = denied
-    index = HybridIndex.load(settings.index_dir, settings.embedding_model, settings.reranker_model, settings.database_path)
+    index = HybridIndex.load(settings.index_dir, settings.embedding_model, settings.reranker_model,
+                             settings.database_path, dense_backend=settings.dense_backend)
     class CachedIndex:
         def __init__(self):
             self.cache = {}

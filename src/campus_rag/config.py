@@ -3,6 +3,7 @@ from __future__ import annotations
 import json
 from dataclasses import dataclass, field
 from pathlib import Path
+from typing import Literal
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -27,6 +28,13 @@ class Settings:
     max_new_tokens: int = 512
     planner_adapter_path: Path | None = None
     field_units: dict[str, str] = field(default_factory=dict)
+    dense_backend: Literal['numpy', 'faiss'] = 'numpy'
+    agentic_retrieval: bool = False
+    agent_model_control: bool = False
+
+    def __post_init__(self):
+        if self.dense_backend not in {'numpy', 'faiss'}:
+            raise ValueError('dense_backend 必须为 numpy 或 faiss')
 
 
 def _path(value: str) -> Path:

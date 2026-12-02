@@ -1,0 +1,681 @@
+{
+  "status": "candidate",
+  "split": "development",
+  "description": "用于首次筛选和调试的候选。proposed_split 是当时的预设分组，所有题都已用于开发。",
+  "cases": [
+    {
+      "id": "REWRITE-01",
+      "candidate_group": "rewrite",
+      "task": "事实",
+      "proposed_split": "dev",
+      "question": "请先查阅校园公开资料并给出可核对的出处；请问多媒体教室协管员携带“协管员证”后，到哪处登记领钥匙？",
+      "answer_points": "仙林校区物管中心办公室",
+      "required_evidence": [
+        {
+          "content_key": "883f7d0f5a5c25afad3b9be2cb4825b30b9bf37a7ae59b0c5a4d1edba46b2ba4",
+          "title": "南京邮电大学多媒体教室学生勤工助学管理办法",
+          "url": "https://jwc.njupt.edu.cn/2016/1128/c1746a46358/page.htm",
+          "excerpt": "仙林校区物管中心 办公室登记"
+        }
+      ]
+    },
+    {
+      "id": "REWRITE-02",
+      "candidate_group": "rewrite",
+      "task": "事实",
+      "proposed_split": "dev",
+      "question": "请先查阅校园公开资料并给出可核对的出处；请问“自编教材”未经正式出版时，使用范围是什么？",
+      "answer_points": "仅限校内授课",
+      "required_evidence": [
+        {
+          "content_key": "ba2a75e935c14e11d2922461f35ecef66cf8393481b600d4c11d0b8c44fc110b",
+          "title": "南京邮电大学本科自编教材管理办法 2024-04-26",
+          "url": "https://jwc.njupt.edu.cn/_upload/article/files/7e/08/d82f1b3347b4af5c73999fbd9510/0cad6e2b-d3d4-40df-82e1-441c24ab7923.docx",
+          "excerpt": "自编教材未经正式出版，仅限校内授课使用"
+        }
+      ]
+    },
+    {
+      "id": "REWRITE-03",
+      "candidate_group": "rewrite",
+      "task": "数值",
+      "proposed_split": "dev",
+      "question": "请先查阅校园公开资料并给出可核对的出处；请问“共进电子奖学金”本科生每人每学年的标准是多少元？",
+      "answer_points": "8000元/人·学年",
+      "required_evidence": [
+        {
+          "content_key": "f7ae7e35e450938de670af5e94301daa9dec3f207226f8a98084379296b642fb",
+          "title": "校学发〔2023〕37号“共进电子奖学金”评选办法",
+          "url": "https://xsc.njupt.edu.cn/_upload/article/files/17/8a/bd95174145239ed7fd22a478dfb1/9de6d487-0775-4184-ab74-a4d1c5abec19.pdf",
+          "excerpt": "每学年奖学金标准为8000 元/人"
+        }
+      ]
+    },
+    {
+      "id": "REWRITE-04",
+      "candidate_group": "rewrite",
+      "task": "事实",
+      "proposed_split": "test",
+      "question": "请先查阅校园公开资料并给出可核对的出处；请问图书馆“校园一卡通”刷卡入馆之外，还允许用什么识别方式？",
+      "answer_points": "人脸识别",
+      "required_evidence": [
+        {
+          "content_key": "df6cafb2ad3dcec35cefb1674cbd2c77cbdc3634a43290b339ba1ccc300dba10",
+          "title": "入馆须知",
+          "url": "http://lib.njupt.edu.cn/2011/0531/c1383a15823/page.htm",
+          "excerpt": "“校园一卡通”入馆或人脸识别入馆"
+        }
+      ]
+    },
+    {
+      "id": "REWRITE-05",
+      "candidate_group": "rewrite",
+      "task": "事实",
+      "proposed_split": "test",
+      "question": "请先查阅校园公开资料并给出可核对的出处；请问学生“放弃入学资格”有无不可抗力例外？",
+      "answer_points": "有不可抗力等正当事由例外",
+      "required_evidence": [
+        {
+          "content_key": "3ee9f3a315fa21b568508af9f56c8ab77219aace86252ebaa1fdd23263379dc5",
+          "title": "南京邮电大学本科生学籍管理办法（修订）",
+          "url": "https://jwc.njupt.edu.cn/_t278/2024/0430/c1535a261606/page.htm",
+          "excerpt": "除因不可抗力等正当事由以外，视为放弃入学资格"
+        }
+      ]
+    },
+    {
+      "id": "REWRITE-06",
+      "candidate_group": "rewrite",
+      "task": "事实",
+      "proposed_split": "test",
+      "question": "请先查阅校园公开资料并给出可核对的出处；请问图书馆捐书时，带“名人批注”的书是否一律被排除？",
+      "answer_points": "海内外珍本或名人批注不受该限制",
+      "required_evidence": [
+        {
+          "content_key": "25b956f8d45b080505467f2585d291512a07f09b23779e3f57ba4d9d291afa54",
+          "title": "捐赠指南",
+          "url": "http://lib.njupt.edu.cn/tsjz/list.htm",
+          "excerpt": "若为海内外珍本或名人批注，则不受此限"
+        }
+      ]
+    },
+    {
+      "id": "REWRITE-07",
+      "candidate_group": "rewrite",
+      "task": "列举或跨来源",
+      "proposed_split": "test",
+      "question": "请先查阅校园公开资料并给出可核对的出处；请问课程负责人按“同一课程群”归类时，名称相同但适用专业不同及分学期多编号分别怎么处理？",
+      "answer_points": "两者均归属于同一课程群",
+      "required_evidence": [
+        {
+          "content_key": "7e5980473df150cf56c1bf5c91c8b6a2340275c5b76343cb7b2b5f5a1d477815",
+          "title": "南京邮电大学本科课程负责人遴选与管理办法(试行)",
+          "url": "https://jwc.njupt.edu.cn/2019/1212/c1754a160402/page.htm",
+          "excerpt": "课程名称相同但适用专业不同的课程应归属于同一课程群"
+        },
+        {
+          "content_key": "7e5980473df150cf56c1bf5c91c8b6a2340275c5b76343cb7b2b5f5a1d477815",
+          "title": "南京邮电大学本科课程负责人遴选与管理办法(试行)",
+          "url": "https://jwc.njupt.edu.cn/2019/1212/c1754a160402/page.htm",
+          "excerpt": "分学期开设且具有多个编号的课程应归属于同一课程群"
+        }
+      ]
+    },
+    {
+      "id": "REWRITE-08",
+      "candidate_group": "rewrite",
+      "task": "列举或跨来源",
+      "proposed_split": "test",
+      "question": "请先查阅校园公开资料并给出可核对的出处；请问服兵役学生的“申请表Ⅰ”到哪里在线填，正反面和纸质份数有什么要求？",
+      "answer_points": "全国征兵网，双面正反打印，一式两份",
+      "required_evidence": [
+        {
+          "content_key": "26db8be3b6f32313173b69f0c8bdc840cc30fcc03c20d12f41381aaa578bfe4a",
+          "title": "服兵役学生国家教育资助申请流程",
+          "url": "https://xsc.njupt.edu.cn/_upload/article/files/4f/23/52b9125c48748eb03a9858eaa2df/e4606a8d-1427-4bbc-909b-e9f4bbf762ac.pdf",
+          "excerpt": "登陆全国征兵网"
+        },
+        {
+          "content_key": "26db8be3b6f32313173b69f0c8bdc840cc30fcc03c20d12f41381aaa578bfe4a",
+          "title": "服兵役学生国家教育资助申请流程",
+          "url": "https://xsc.njupt.edu.cn/_upload/article/files/4f/23/52b9125c48748eb03a9858eaa2df/e4606a8d-1427-4bbc-909b-e9f4bbf762ac.pdf",
+          "excerpt": "双面正反打印，一式两份"
+        }
+      ]
+    },
+    {
+      "id": "REWRITE-09",
+      "candidate_group": "rewrite",
+      "task": "数值",
+      "proposed_split": "test",
+      "question": "请先查阅校园公开资料并给出可核对的出处；请问校内勤工助学岗位“酬金”按每小时下限标准，完成7小时工作最低酬金合计多少元？只算标准乘工时。",
+      "answer_points": "168元",
+      "required_evidence": [
+        {
+          "content_key": "c4a394dcbbfb91763744f0129a7121a064895a07d160dde41be6e1e1a5bf9389",
+          "title": "校学发〔2024〕6号本科学生勤工助学管理办法",
+          "url": "https://xsc.njupt.edu.cn/_upload/article/files/3c/92/c078c33945918f4a794899e4f642/a2b5f055-9415-4133-9198-ab49f728d17b.pdf",
+          "excerpt": "每小时24 元"
+        }
+      ]
+    },
+    {
+      "id": "REWRITE-10",
+      "candidate_group": "rewrite",
+      "task": "数值",
+      "proposed_split": "test",
+      "question": "请先查阅校园公开资料并给出可核对的出处；请问修读“辅修专业”一般设置的主要课程数比下限多最多几门？",
+      "answer_points": "2门，8至10门之差",
+      "required_evidence": [
+        {
+          "content_key": "363ecb5d8940102b3408c2abf2afeae7e7d6e139375c38af9b439416f60bf0f6",
+          "title": "学生修读辅修专业管理办法",
+          "url": "https://xsc.njupt.edu.cn/_upload/article/files/98/7e/f27c28d34794908c6d5e34d7d478/35a33831-1e0f-4bb9-a43b-d319f68777db.pdf",
+          "excerpt": "设置8-10 门"
+        }
+      ]
+    },
+    {
+      "id": "PARTIAL-01",
+      "candidate_group": "partial",
+      "task": "事实",
+      "proposed_split": "dev",
+      "question": "《本科教材供应管理办法》《本科自编教材管理办法》中，本科教材预订归谁统一管理，未经正式出版的自编教材限在哪里使用？",
+      "answer_points": "教务处统一管理；仅限校内授课",
+      "required_evidence": [
+        {
+          "content_key": "2db87b1f8fa00b73ad07cfd50f850c182a990334f7fee957e6aa7acbe5e18405",
+          "title": "南京邮电大学本科教材供应管理办法 2024-04-26",
+          "url": "https://jwc.njupt.edu.cn/_upload/article/files/7d/c6/5d5c9f574ec2bdc36563ba2e416b/864b214c-a95d-4ee3-9f64-b618bac07f52.docx",
+          "excerpt": "预订归口教务处统一管理"
+        },
+        {
+          "content_key": "ba2a75e935c14e11d2922461f35ecef66cf8393481b600d4c11d0b8c44fc110b",
+          "title": "南京邮电大学本科自编教材管理办法 2024-04-26",
+          "url": "https://jwc.njupt.edu.cn/_upload/article/files/7e/08/d82f1b3347b4af5c73999fbd9510/0cad6e2b-d3d4-40df-82e1-441c24ab7923.docx",
+          "excerpt": "仅限校内授课使用"
+        }
+      ]
+    },
+    {
+      "id": "PARTIAL-02",
+      "candidate_group": "partial",
+      "task": "列举或跨来源",
+      "proposed_split": "dev",
+      "question": "《共进电子奖学金》《多媒体教室学生勤工助学管理办法》分别如何描述参评专业和领取多媒体设备钥匙的地点、证件？",
+      "answer_points": "前者以通信、电子、计算机、自动化为主；后者在仙林校区物管中心办公室，凭协管员证或学生证",
+      "required_evidence": [
+        {
+          "content_key": "f7ae7e35e450938de670af5e94301daa9dec3f207226f8a98084379296b642fb",
+          "title": "校学发〔2023〕37号“共进电子奖学金”评选办法",
+          "url": "https://xsc.njupt.edu.cn/_upload/article/files/17/8a/bd95174145239ed7fd22a478dfb1/9de6d487-0775-4184-ab74-a4d1c5abec19.pdf",
+          "excerpt": "以通信、电子、计算机、自动化类专业为主"
+        },
+        {
+          "content_key": "883f7d0f5a5c25afad3b9be2cb4825b30b9bf37a7ae59b0c5a4d1edba46b2ba4",
+          "title": "南京邮电大学多媒体教室学生勤工助学管理办法",
+          "url": "https://jwc.njupt.edu.cn/2016/1128/c1746a46358/page.htm",
+          "excerpt": "携带协管员证或学生证"
+        }
+      ]
+    },
+    {
+      "id": "PARTIAL-03",
+      "candidate_group": "partial",
+      "task": "数值",
+      "proposed_split": "dev",
+      "question": "《共进电子奖学金》《本科生海外访学奖学金实施办法》中，分别给出共进电子本科生每学年每人金额，以及海外访学考核未合格停发的剩余比例。",
+      "answer_points": "8000元/人·学年；50%",
+      "required_evidence": [
+        {
+          "content_key": "f7ae7e35e450938de670af5e94301daa9dec3f207226f8a98084379296b642fb",
+          "title": "校学发〔2023〕37号“共进电子奖学金”评选办法",
+          "url": "https://xsc.njupt.edu.cn/_upload/article/files/17/8a/bd95174145239ed7fd22a478dfb1/9de6d487-0775-4184-ab74-a4d1c5abec19.pdf",
+          "excerpt": "每学年奖学金标准为8000 元/人"
+        },
+        {
+          "content_key": "f82168a6526025350e2d610ec3cab39f0609fb0e84215b420ff9dcb0b2874585",
+          "title": "关于发布《南京邮电大学本科生海外访学奖学金实施办法》的通知",
+          "url": "https://jwc.njupt.edu.cn/2016/0901/c1746a47342/page.htm",
+          "excerpt": "不再发放剩余的 50% 奖学金"
+        }
+      ]
+    },
+    {
+      "id": "PARTIAL-04",
+      "candidate_group": "partial",
+      "task": "事实",
+      "proposed_split": "test",
+      "question": "《入馆须知》《捐赠指南》规定，馆内拍照需要谁同意，有名人批注的书是否一定不能捐入馆藏？",
+      "answer_points": "图书馆同意；名人批注不受该限制",
+      "required_evidence": [
+        {
+          "content_key": "df6cafb2ad3dcec35cefb1674cbd2c77cbdc3634a43290b339ba1ccc300dba10",
+          "title": "入馆须知",
+          "url": "http://lib.njupt.edu.cn/2011/0531/c1383a15823/page.htm",
+          "excerpt": "拍照、摄像须经图书馆同意"
+        },
+        {
+          "content_key": "25b956f8d45b080505467f2585d291512a07f09b23779e3f57ba4d9d291afa54",
+          "title": "捐赠指南",
+          "url": "http://lib.njupt.edu.cn/tsjz/list.htm",
+          "excerpt": "若为海内外珍本或名人批注，则不受此限"
+        }
+      ]
+    },
+    {
+      "id": "PARTIAL-05",
+      "candidate_group": "partial",
+      "task": "事实",
+      "proposed_split": "test",
+      "question": "《本科课程负责人遴选与管理办法》《课程教学大纲管理办法》中，课程群设置几名负责人，制订课程教学大纲时是否要兼顾课际交叉？",
+      "answer_points": "一位；注意各门课程之间的联系、交叉",
+      "required_evidence": [
+        {
+          "content_key": "7e5980473df150cf56c1bf5c91c8b6a2340275c5b76343cb7b2b5f5a1d477815",
+          "title": "南京邮电大学本科课程负责人遴选与管理办法(试行)",
+          "url": "https://jwc.njupt.edu.cn/2019/1212/c1754a160402/page.htm",
+          "excerpt": "一个课程（群）设置一个课程负责人"
+        },
+        {
+          "content_key": "f701a27f72b74edf55a45eb2eef88ca311cb22d8d4e10ca730d03ddcac1101a5",
+          "title": "南京邮电大学课程教学大纲管理办法",
+          "url": "https://jwc.njupt.edu.cn/2024/0613/c1746a265656/page.htm",
+          "excerpt": "注重课程与课程之间的联系、交叉"
+        }
+      ]
+    },
+    {
+      "id": "PARTIAL-06",
+      "candidate_group": "partial",
+      "task": "列举或跨来源",
+      "proposed_split": "test",
+      "question": "《课程建设管理办法》《在线开放课程建设应用与管理办法》各自的课程建设目标与原则有哪些？列出围绕学校定位及课程建设分工的规定。",
+      "answer_points": "紧密围绕学校办学思想、定位与人才培养目标；学校支持、学院负责、教师投入、学生参与",
+      "required_evidence": [
+        {
+          "content_key": "68a254a35f895c3286a4274a0a5ee14df46b2ed7ddb16476401daf3949a68379",
+          "title": "南京邮电大学课程建设管理办法",
+          "url": "https://jwc.njupt.edu.cn/2024/0613/c1746a265650/page.htm",
+          "excerpt": "与办学定位和人才培养目标相适应"
+        },
+        {
+          "content_key": "de57bc776804f0dcad659ef7cee6631f9e8936fa9ab0b04fcfc9bbcff9fc6e56",
+          "title": "南京邮电大学在线开放课程建设应用与管理办法（修订）",
+          "url": "https://jwc.njupt.edu.cn/2024/0613/c1746a265644/page.htm",
+          "excerpt": "学校支持、学院负责、教师投入、学生参与"
+        }
+      ]
+    },
+    {
+      "id": "PARTIAL-07",
+      "candidate_group": "partial",
+      "task": "列举或跨来源",
+      "proposed_split": "test",
+      "question": "《本科生学籍管理办法（修订）》《服兵役学生国家教育资助申请流程》中，入伍新生保留学籍或入学资格的返校时限，以及申请资助时纸质申请表的打印要求分别是什么？",
+      "answer_points": "退役后2年内；双面打印一式两份",
+      "required_evidence": [
+        {
+          "content_key": "3ee9f3a315fa21b568508af9f56c8ab77219aace86252ebaa1fdd23263379dc5",
+          "title": "南京邮电大学本科生学籍管理办法（修订）",
+          "url": "https://jwc.njupt.edu.cn/_t278/2024/0430/c1535a261606/page.htm",
+          "excerpt": "退役后 2 年内"
+        },
+        {
+          "content_key": "26db8be3b6f32313173b69f0c8bdc840cc30fcc03c20d12f41381aaa578bfe4a",
+          "title": "服兵役学生国家教育资助申请流程",
+          "url": "https://xsc.njupt.edu.cn/_upload/article/files/4f/23/52b9125c48748eb03a9858eaa2df/e4606a8d-1427-4bbc-909b-e9f4bbf762ac.pdf",
+          "excerpt": "双面正反打印，一式两份"
+        }
+      ]
+    },
+    {
+      "id": "PARTIAL-08",
+      "candidate_group": "partial",
+      "task": "列举或跨来源",
+      "proposed_split": "test",
+      "question": "《本科学生勤工助学管理办法》《学生修读辅修专业管理办法》中，勤工助学范围如何描述，辅修专业与主修学科是什么关系？",
+      "answer_points": "学校组织且不影响正常学习；辅修是不同于主修学科的跨学科专业",
+      "required_evidence": [
+        {
+          "content_key": "c4a394dcbbfb91763744f0129a7121a064895a07d160dde41be6e1e1a5bf9389",
+          "title": "校学发〔2024〕6号本科学生勤工助学管理办法",
+          "url": "https://xsc.njupt.edu.cn/_upload/article/files/3c/92/c078c33945918f4a794899e4f642/a2b5f055-9415-4133-9198-ab49f728d17b.pdf",
+          "excerpt": "勤工助学活动由学校在不影"
+        },
+        {
+          "content_key": "363ecb5d8940102b3408c2abf2afeae7e7d6e139375c38af9b439416f60bf0f6",
+          "title": "学生修读辅修专业管理办法",
+          "url": "https://xsc.njupt.edu.cn/_upload/article/files/98/7e/f27c28d34794908c6d5e34d7d478/35a33831-1e0f-4bb9-a43b-d319f68777db.pdf",
+          "excerpt": "不同于学生主修专业所属学科的跨学科专业"
+        }
+      ]
+    },
+    {
+      "id": "PARTIAL-09",
+      "candidate_group": "partial",
+      "task": "数值",
+      "proposed_split": "test",
+      "question": "《本科生转专业管理办法》《南京邮电大学2026年普通本科招生章程》分别规定转专业笔试成绩占比下限和优势学科专业学费上浮比例是多少？",
+      "answer_points": "不低于40%；上浮10%",
+      "required_evidence": [
+        {
+          "content_key": "d1dff4d7c8b362e39e6ec96ca515b6a7ac3c3b4dfb3dd1adc29816eb4a1f5959",
+          "title": "南京邮电大学本科生转专业管理办法（2025年9月18日修订）",
+          "url": "https://jwc.njupt.edu.cn/2025/0926/c1746a289496/page.psp",
+          "excerpt": "占比不低于 40%"
+        },
+        {
+          "content_key": "43eabec58169c18cbe86f2ee15739fefe196faf1ba15134359deec5c7c3a2f14",
+          "title": "南京邮电大学2026年普通本科招生章程",
+          "url": "https://zs.njupt.edu.cn/2026/0521/c2562a302356/page.htm",
+          "excerpt": "在上述标准基础上上浮 10 %"
+        }
+      ]
+    },
+    {
+      "id": "PARTIAL-10",
+      "candidate_group": "partial",
+      "task": "数值",
+      "proposed_split": "test",
+      "question": "《华为奖学金》《烽火通信奖学金》分别规定本科生每人奖励多少元？",
+      "answer_points": "分别5000元/人、5000元/人",
+      "required_evidence": [
+        {
+          "content_key": "ecacd889df6edef41b1e11397379b3825773cdf073397fb73e8c63c536810541",
+          "title": "校学发〔2023〕18号“华为奖学金”评选办法",
+          "url": "https://xsc.njupt.edu.cn/_upload/article/files/77/5b/34723bd64172a76fb758881585a4/1d11816d-8144-4822-a482-7b4cf44d4404.pdf",
+          "excerpt": "本科生：3 人，5000 元／人"
+        },
+        {
+          "content_key": "db3e7f07a61f6c6990714a9cea2e2ff48c966440baec04683d5aaeb171539424",
+          "title": "校学发〔2023〕17号“烽火通信奖学金”评选办法",
+          "url": "https://xsc.njupt.edu.cn/_upload/article/files/99/80/4469b1814ee7ae907a2bbe01faae/06a706b3-415d-4045-96e9-4719c6800be6.pdf",
+          "excerpt": "19 人，5000 元/人"
+        }
+      ]
+    },
+    {
+      "id": "SUFFICIENT-01",
+      "candidate_group": "sufficient",
+      "task": "事实",
+      "proposed_split": "dev",
+      "question": "《本科教材供应管理办法》中，举办培训班协助预订后，费用与保管由谁负责？",
+      "answer_points": "举办单位负责",
+      "required_evidence": [
+        {
+          "content_key": "2db87b1f8fa00b73ad07cfd50f850c182a990334f7fee957e6aa7acbe5e18405",
+          "title": "南京邮电大学本科教材供应管理办法 2024-04-26",
+          "url": "https://jwc.njupt.edu.cn/_upload/article/files/7d/c6/5d5c9f574ec2bdc36563ba2e416b/864b214c-a95d-4ee3-9f64-b618bac07f52.docx",
+          "excerpt": "费用和教材保管均由举办单位负责"
+        }
+      ]
+    },
+    {
+      "id": "SUFFICIENT-02",
+      "candidate_group": "sufficient",
+      "task": "列举或跨来源",
+      "proposed_split": "dev",
+      "question": "《多媒体教室学生勤工助学管理办法》中，设备使用发生故障时，协管员征得教师同意后可以采取哪些措施？",
+      "answer_points": "帮助排故或请教学保障中心处理，故障及时报告该中心",
+      "required_evidence": [
+        {
+          "content_key": "883f7d0f5a5c25afad3b9be2cb4825b30b9bf37a7ae59b0c5a4d1edba46b2ba4",
+          "title": "南京邮电大学多媒体教室学生勤工助学管理办法",
+          "url": "https://jwc.njupt.edu.cn/2016/1128/c1746a46358/page.htm",
+          "excerpt": "帮助教师排除故障或请传媒技术学院教学保障中心处理"
+        }
+      ]
+    },
+    {
+      "id": "SUFFICIENT-03",
+      "candidate_group": "sufficient",
+      "task": "数值",
+      "proposed_split": "dev",
+      "question": "《共进电子奖学金》同一学年一名研究生的奖金额比一名本科生多多少元？",
+      "answer_points": "4000元/人·学年",
+      "required_evidence": [
+        {
+          "content_key": "f7ae7e35e450938de670af5e94301daa9dec3f207226f8a98084379296b642fb",
+          "title": "校学发〔2023〕37号“共进电子奖学金”评选办法",
+          "url": "https://xsc.njupt.edu.cn/_upload/article/files/17/8a/bd95174145239ed7fd22a478dfb1/9de6d487-0775-4184-ab74-a4d1c5abec19.pdf",
+          "excerpt": "每学年奖学金标准为12000 元/人"
+        },
+        {
+          "content_key": "f7ae7e35e450938de670af5e94301daa9dec3f207226f8a98084379296b642fb",
+          "title": "校学发〔2023〕37号“共进电子奖学金”评选办法",
+          "url": "https://xsc.njupt.edu.cn/_upload/article/files/17/8a/bd95174145239ed7fd22a478dfb1/9de6d487-0775-4184-ab74-a4d1c5abec19.pdf",
+          "excerpt": "每学年奖学金标准为8000 元/人"
+        }
+      ]
+    },
+    {
+      "id": "SUFFICIENT-04",
+      "candidate_group": "sufficient",
+      "task": "事实",
+      "proposed_split": "test",
+      "question": "《入馆须知》中，阅览区能否接打手机？手机应当设置为何种状态？",
+      "answer_points": "不得在阅览区手机通话，手机关闭或调成振动",
+      "required_evidence": [
+        {
+          "content_key": "df6cafb2ad3dcec35cefb1674cbd2c77cbdc3634a43290b339ba1ccc300dba10",
+          "title": "入馆须知",
+          "url": "http://lib.njupt.edu.cn/2011/0531/c1383a15823/page.htm",
+          "excerpt": "请将移动电话关闭或调为振动，请勿在阅览区手机通话"
+        }
+      ]
+    },
+    {
+      "id": "SUFFICIENT-05",
+      "candidate_group": "sufficient",
+      "task": "事实",
+      "proposed_split": "test",
+      "question": "《本科生学籍管理办法（修订）》中，新生保留入学资格期间，是否具有学籍？",
+      "answer_points": "不具有",
+      "required_evidence": [
+        {
+          "content_key": "3ee9f3a315fa21b568508af9f56c8ab77219aace86252ebaa1fdd23263379dc5",
+          "title": "南京邮电大学本科生学籍管理办法（修订）",
+          "url": "https://jwc.njupt.edu.cn/_t278/2024/0430/c1535a261606/page.htm",
+          "excerpt": "保留入学资格期间不具有学籍"
+        }
+      ]
+    },
+    {
+      "id": "SUFFICIENT-06",
+      "candidate_group": "sufficient",
+      "task": "事实",
+      "proposed_split": "test",
+      "question": "《课程教学大纲管理办法》中，大纲制订是否服从课程结构及教学安排的整体需要？",
+      "answer_points": "应服从",
+      "required_evidence": [
+        {
+          "content_key": "f701a27f72b74edf55a45eb2eef88ca311cb22d8d4e10ca730d03ddcac1101a5",
+          "title": "南京邮电大学课程教学大纲管理办法",
+          "url": "https://jwc.njupt.edu.cn/2024/0613/c1746a265656/page.htm",
+          "excerpt": "服从课程结构及教学安排的整体需要"
+        }
+      ]
+    },
+    {
+      "id": "SUFFICIENT-07",
+      "candidate_group": "sufficient",
+      "task": "列举或跨来源",
+      "proposed_split": "test",
+      "question": "《捐赠指南》列出的具备学术参考价值和具备收藏价值的受赠资料有哪些？",
+      "answer_points": "正式出版学术专著、教材及参考图书；有学术收藏价值的非正式出版物、古籍善本手稿、音像书画等",
+      "required_evidence": [
+        {
+          "content_key": "25b956f8d45b080505467f2585d291512a07f09b23779e3f57ba4d9d291afa54",
+          "title": "捐赠指南",
+          "url": "http://lib.njupt.edu.cn/tsjz/list.htm",
+          "excerpt": "正式出版的学术专著、教材及其他教学参考图书"
+        },
+        {
+          "content_key": "25b956f8d45b080505467f2585d291512a07f09b23779e3f57ba4d9d291afa54",
+          "title": "捐赠指南",
+          "url": "http://lib.njupt.edu.cn/tsjz/list.htm",
+          "excerpt": "私人收藏的古籍、善本或有收藏价值的手稿等"
+        }
+      ]
+    },
+    {
+      "id": "SUFFICIENT-08",
+      "candidate_group": "sufficient",
+      "task": "数值",
+      "proposed_split": "test",
+      "question": "按2024年《本科学生勤工助学管理办法》校内岗位最低标准，5小时酬金合计多少元？只按标准乘工时。",
+      "answer_points": "120元",
+      "required_evidence": [
+        {
+          "content_key": "c4a394dcbbfb91763744f0129a7121a064895a07d160dde41be6e1e1a5bf9389",
+          "title": "校学发〔2024〕6号本科学生勤工助学管理办法",
+          "url": "https://xsc.njupt.edu.cn/_upload/article/files/3c/92/c078c33945918f4a794899e4f642/a2b5f055-9415-4133-9198-ab49f728d17b.pdf",
+          "excerpt": "每小时24 元"
+        }
+      ]
+    },
+    {
+      "id": "SUFFICIENT-09",
+      "candidate_group": "sufficient",
+      "task": "数值",
+      "proposed_split": "test",
+      "question": "《华为奖学金》的研究生每人奖励金额与本科生每人奖励金额相差多少元？",
+      "answer_points": "3000元/人",
+      "required_evidence": [
+        {
+          "content_key": "ecacd889df6edef41b1e11397379b3825773cdf073397fb73e8c63c536810541",
+          "title": "校学发〔2023〕18号“华为奖学金”评选办法",
+          "url": "https://xsc.njupt.edu.cn/_upload/article/files/77/5b/34723bd64172a76fb758881585a4/1d11816d-8144-4822-a482-7b4cf44d4404.pdf",
+          "excerpt": "5000 元／人 研究生：9 人，8000 元／人"
+        }
+      ]
+    },
+    {
+      "id": "SUFFICIENT-10",
+      "candidate_group": "sufficient",
+      "task": "数值",
+      "proposed_split": "test",
+      "question": "《南京邮电大学2026年普通本科招生章程》中，普通艺术类专业学费预收标准是多少元每生每年？只取基础标准。",
+      "answer_points": "6800元/生·年",
+      "required_evidence": [
+        {
+          "content_key": "43eabec58169c18cbe86f2ee15739fefe196faf1ba15134359deec5c7c3a2f14",
+          "title": "南京邮电大学2026年普通本科招生章程",
+          "url": "https://zs.njupt.edu.cn/2026/0521/c2562a302356/page.htm",
+          "excerpt": "艺术类专业每生每年 6800 元"
+        }
+      ]
+    },
+    {
+      "id": "ABSENT-01",
+      "candidate_group": "absent",
+      "task": "拒答",
+      "proposed_split": "dev",
+      "question": "按2041年《本科自编教材管理办法》，受理自编教材校级评审申请的学期周次是哪一周？",
+      "answer_points": "资料不足，应拒答；相近公开资料不可作为当年依据",
+      "required_evidence": [],
+      "checked_nearby_title": "南京邮电大学本科自编教材管理办法 2024-04-26",
+      "matching_year_documents": 0
+    },
+    {
+      "id": "ABSENT-02",
+      "candidate_group": "absent",
+      "task": "拒答",
+      "proposed_split": "dev",
+      "question": "按2042年《多媒体教室学生勤工助学管理办法》，协管员设备领取地点设在哪里？",
+      "answer_points": "资料不足，应拒答；相近公开资料不可作为当年依据",
+      "required_evidence": [],
+      "checked_nearby_title": "南京邮电大学多媒体教室学生勤工助学管理办法",
+      "matching_year_documents": 0
+    },
+    {
+      "id": "ABSENT-03",
+      "candidate_group": "absent",
+      "task": "拒答",
+      "proposed_split": "dev",
+      "question": "按2043年《共进电子奖学金评选办法》，本科生和研究生奖励名额各为多少？",
+      "answer_points": "资料不足，应拒答；相近公开资料不可作为当年依据",
+      "required_evidence": [],
+      "checked_nearby_title": "校学发〔2023〕37号“共进电子奖学金”评选办法",
+      "matching_year_documents": 0
+    },
+    {
+      "id": "ABSENT-04",
+      "candidate_group": "absent",
+      "task": "拒答",
+      "proposed_split": "test",
+      "question": "按2044年《本科生转专业管理办法》，当年的转专业笔试与面试占比是多少？",
+      "answer_points": "资料不足，应拒答；相近公开资料不可作为当年依据",
+      "required_evidence": [],
+      "checked_nearby_title": "南京邮电大学本科生转专业管理办法（2025年9月18日修订）",
+      "matching_year_documents": 0
+    },
+    {
+      "id": "ABSENT-05",
+      "candidate_group": "absent",
+      "task": "拒答",
+      "proposed_split": "test",
+      "question": "按2045年《普通本科招生章程》，普通艺术类专业每生每年的学费预收标准是什么？",
+      "answer_points": "资料不足，应拒答；相近公开资料不可作为当年依据",
+      "required_evidence": [],
+      "checked_nearby_title": "南京邮电大学2026年普通本科招生章程",
+      "matching_year_documents": 0
+    },
+    {
+      "id": "ABSENT-06",
+      "candidate_group": "absent",
+      "task": "拒答",
+      "proposed_split": "test",
+      "question": "按2046年《入馆须知》，校友参观需要持哪一种证件？",
+      "answer_points": "资料不足，应拒答；相近公开资料不可作为当年依据",
+      "required_evidence": [],
+      "checked_nearby_title": "入馆须知",
+      "matching_year_documents": 0
+    },
+    {
+      "id": "ABSENT-07",
+      "candidate_group": "absent",
+      "task": "拒答",
+      "proposed_split": "test",
+      "question": "按2047年《学生修读辅修专业管理办法》，学生报名修读辅修专业安排在哪一学期？",
+      "answer_points": "资料不足，应拒答；相近公开资料不可作为当年依据",
+      "required_evidence": [],
+      "checked_nearby_title": "学生修读辅修专业管理办法",
+      "matching_year_documents": 0
+    },
+    {
+      "id": "ABSENT-08",
+      "candidate_group": "absent",
+      "task": "拒答",
+      "proposed_split": "test",
+      "question": "按2048年《课程教学大纲管理办法》，新设课程教学大纲在何时制订？",
+      "answer_points": "资料不足，应拒答；相近公开资料不可作为当年依据",
+      "required_evidence": [],
+      "checked_nearby_title": "南京邮电大学课程教学大纲管理办法",
+      "matching_year_documents": 0
+    },
+    {
+      "id": "ABSENT-09",
+      "candidate_group": "absent",
+      "task": "拒答",
+      "proposed_split": "test",
+      "question": "按2049年《图书捐赠指南》，受赠图书办理正式入藏手续的具体起始日期是什么？",
+      "answer_points": "资料不足，应拒答；相近公开资料不可作为当年依据",
+      "required_evidence": [],
+      "checked_nearby_title": "捐赠指南",
+      "matching_year_documents": 0
+    },
+    {
+      "id": "ABSENT-10",
+      "candidate_group": "absent",
+      "task": "拒答",
+      "proposed_split": "test",
+      "question": "按2050年《服兵役学生国家教育资助申请流程》，当年提交申请表Ⅰ的纸质份数要求是什么？",
+      "answer_points": "资料不足，应拒答；相近公开资料不可作为当年依据",
+      "required_evidence": [],
+      "checked_nearby_title": "服兵役学生国家教育资助申请流程",
+      "matching_year_documents": 0
+    }
+  ]
+}

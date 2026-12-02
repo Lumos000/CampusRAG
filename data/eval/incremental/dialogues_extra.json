@@ -1,0 +1,21 @@
+{
+  "split": "regression",
+  "description": "开发回归补充，验证连续更换年份和切换显式数值对象。",
+  "dialogues": [
+    {
+      "id": "M07",
+      "turns": [
+        {"question":"2025年普通本科招生章程中，普通艺术类专业每生每年学费预收是多少元？只取基础标准。","value":"6800","unit":"元","source":"2025年普通本科招生章程"},
+        {"question":"那2024年呢？","value":"6800","unit":"元","source":"2024年普通本科招生章程","history":true},
+        {"question":"那2026年呢？","value":"6800","unit":"元","source":"2026年普通本科招生章程","history":true}
+      ]
+    },
+    {
+      "id": "M08",
+      "turns": [
+        {"question":"《共进电子奖学金》中，研究生每人每学年的奖励标准是多少元？","value":"12000","unit":"元/人","source":"共进电子奖学金","answer_contains":["12000元/人·学年"]},
+        {"question":"该办法规定，本科生每人每学年的奖励标准是多少元？","value":"8000","unit":"元/人","source":"共进电子奖学金","history":true,"answer_contains":["8000元/人·学年"]}
+      ]
+    }
+  ]
+}

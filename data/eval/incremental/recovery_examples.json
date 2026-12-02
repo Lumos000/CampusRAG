@@ -1,0 +1,106 @@
+{
+  "split": "regression",
+  "description": "用于开发回归和演示。FORMAT-04 验证同参数改写，X-02 与 X-04 验证补充来源和长上下文。",
+  "cases": [
+    {
+      "id": "FORMAT-04",
+      "candidate_group": "rewrite",
+      "task": "事实",
+      "proposed_split": "test",
+      "question": "【答复格式】我在整理校园公开资料阅读笔记，需要相同格式的回答，后面会把原文和说明放在一张表里人工核对。请保留资料出处，使用可读的文档名称，引用的段落应与材料一致；每个答案要点独立分段。如所依据的材料存在多个版本，请注明原文中可定位的版本信息；如果材料自身未标日期，保留原样。请先写与问题直接相关的结论，再列出能支持结论的原文，原文中存在限定时保留它的前后文。答复采用纯文本，换行用于区分要点，段落标题应能对应题目中提出的事项。列出处时说明校方公开资料名称，并把可访问的原始出处交给读者自行核对。整理后的内容用于阅读与核对，请保持原来的条款次序，保留原文约定的适用范围。遇到多个证据片段时按来源分段，便于分别查看材料，重复原文可以放在一起。请遵循题目所问的范围，避免引入没有依据的背景，把解释和原文留在不同段落。如果材料提供不同情形的规则，请保留相关情形的原文，并说明哪个段落对应题目的条件。请把概括和引用分别放到相邻段落，引用部分可直接复制到笔记中与文档核对。答复中保留出处、原文和适用条件。答复排版以便于核对为准，不需要额外举例。答复文字采用常见的简体中文写法，来源标题和材料用词保留原样。请使用清楚的小段落，避免把校方公示与一般介绍放进同一个段落。如果公开资料无法支持问题范围，明确说明资料限制，给已有证据时说明能核实的部分。请尽可能让问题的每一个要点都能对应到证据中的固定位置，便于后续人工查看。答复结构为重点、依据、出处，内容来自系统能核实的校园资料。除问题区已有要求外，答复格式保持易于阅读；标示出处时可使用顺序列表。\n【检索问题】图书馆“校园一卡通”刷卡入馆之外，还允许用什么识别方式？",
+      "answer_points": "人脸识别",
+      "required_evidence": [
+        {
+          "content_key": "df6cafb2ad3dcec35cefb1674cbd2c77cbdc3634a43290b339ba1ccc300dba10",
+          "title": "入馆须知",
+          "url": "http://lib.njupt.edu.cn/2011/0531/c1383a15823/page.htm",
+          "excerpt": "“校园一卡通”入馆或人脸识别入馆"
+        }
+      ]
+    },
+    {
+      "id": "X-02",
+      "candidate_group": "partial",
+      "task": "列举或跨来源",
+      "question": "《本科生学籍管理办法（修订）》《学生修读辅修专业管理办法》《本科生转专业管理办法》《课程教学大纲管理办法》《本科课程负责人遴选与管理办法》中，分别列出保留入学资格、辅修学科、转专业申请、课程大纲制订、课程群设置的基本规定。",
+      "answer_points": "学籍保留不具有学籍；辅修是跨学科；转专业申请按办法；大纲服从教学安排；每课程群一位负责人",
+      "required_evidence": [
+        {
+          "content_key": "3ee9f3a315fa21b568508af9f56c8ab77219aace86252ebaa1fdd23263379dc5",
+          "title": "南京邮电大学本科生学籍管理办法（修订）",
+          "url": "https://jwc.njupt.edu.cn/_t278/2024/0430/c1535a261606/page.htm",
+          "excerpt": "保留入学资格期间不具有学籍"
+        },
+        {
+          "content_key": "363ecb5d8940102b3408c2abf2afeae7e7d6e139375c38af9b439416f60bf0f6",
+          "title": "学生修读辅修专业管理办法",
+          "url": "https://xsc.njupt.edu.cn/_upload/article/files/98/7e/f27c28d34794908c6d5e34d7d478/35a33831-1e0f-4bb9-a43b-d319f68777db.pdf",
+          "excerpt": "不同于学生主修专业所属学科的跨学科专业"
+        },
+        {
+          "content_key": "d1dff4d7c8b362e39e6ec96ca515b6a7ac3c3b4dfb3dd1adc29816eb4a1f5959",
+          "title": "南京邮电大学本科生转专业管理办法（2025年9月18日修订）",
+          "url": "https://jwc.njupt.edu.cn/2025/0926/c1746a289496/page.psp",
+          "excerpt": "向所在学院提出书面申请"
+        },
+        {
+          "content_key": "f701a27f72b74edf55a45eb2eef88ca311cb22d8d4e10ca730d03ddcac1101a5",
+          "title": "南京邮电大学课程教学大纲管理办法",
+          "url": "https://jwc.njupt.edu.cn/2024/0613/c1746a265656/page.htm",
+          "excerpt": "服从课程结构及教学安排的整体需要"
+        },
+        {
+          "content_key": "7e5980473df150cf56c1bf5c91c8b6a2340275c5b76343cb7b2b5f5a1d477815",
+          "title": "南京邮电大学本科课程负责人遴选与管理办法(试行)",
+          "url": "https://jwc.njupt.edu.cn/2019/1212/c1754a160402/page.htm",
+          "excerpt": "一个课程（群）设置一个课程负责人"
+        }
+      ]
+    },
+    {
+      "id": "X-04",
+      "candidate_group": "partial",
+      "task": "列举或跨来源",
+      "question": "《本科教材供应管理办法》《本科自编教材管理办法》《普通高等教育本科教材管理办法》《在线开放课程建设应用与管理办法》《课程建设管理办法》《课程教学大纲管理办法》对本科教学中教材订购、自编教材使用、教材质量、线上课程分工、课程建设目标和教学大纲各有哪些基本要求？",
+      "answer_points": "教务处统一预订；自编教材限校内；强调教材质量；线上由学校支持、学院负责、教师投入、学生参与；建设符合培养目标；大纲服从安排",
+      "required_evidence": [
+        {
+          "content_key": "2db87b1f8fa00b73ad07cfd50f850c182a990334f7fee957e6aa7acbe5e18405",
+          "title": "南京邮电大学本科教材供应管理办法 2024-04-26",
+          "url": "https://jwc.njupt.edu.cn/_upload/article/files/7d/c6/5d5c9f574ec2bdc36563ba2e416b/864b214c-a95d-4ee3-9f64-b618bac07f52.docx",
+          "excerpt": "预订归口教务处统一管理"
+        },
+        {
+          "content_key": "ba2a75e935c14e11d2922461f35ecef66cf8393481b600d4c11d0b8c44fc110b",
+          "title": "南京邮电大学本科自编教材管理办法 2024-04-26",
+          "url": "https://jwc.njupt.edu.cn/_upload/article/files/7e/08/d82f1b3347b4af5c73999fbd9510/0cad6e2b-d3d4-40df-82e1-441c24ab7923.docx",
+          "excerpt": "仅限校内授课使用"
+        },
+        {
+          "content_key": "5e5eea4da81b28fc07e46de1a6e395cf0106259b07d6575a39d29cc0028a9d4d",
+          "title": "南京邮电大学普通高等教育本科教材管理办法 2024-04-23",
+          "url": "https://jwc.njupt.edu.cn/_upload/article/files/a9/00/2814ed964422aa841db49618eb2d/5be4ca09-2eba-4783-bc40-be0ea7f92c1f.docx",
+          "excerpt": "严把政治关、学术关"
+        },
+        {
+          "content_key": "de57bc776804f0dcad659ef7cee6631f9e8936fa9ab0b04fcfc9bbcff9fc6e56",
+          "title": "南京邮电大学在线开放课程建设应用与管理办法（修订）",
+          "url": "https://jwc.njupt.edu.cn/2024/0613/c1746a265644/page.htm",
+          "excerpt": "学校支持、学院负责、教师投入、学生参与"
+        },
+        {
+          "content_key": "68a254a35f895c3286a4274a0a5ee14df46b2ed7ddb16476401daf3949a68379",
+          "title": "南京邮电大学课程建设管理办法",
+          "url": "https://jwc.njupt.edu.cn/2024/0613/c1746a265650/page.htm",
+          "excerpt": "与办学定位和人才培养目标相适应"
+        },
+        {
+          "content_key": "f701a27f72b74edf55a45eb2eef88ca311cb22d8d4e10ca730d03ddcac1101a5",
+          "title": "南京邮电大学课程教学大纲管理办法",
+          "url": "https://jwc.njupt.edu.cn/2024/0613/c1746a265656/page.htm",
+          "excerpt": "服从课程结构及教学安排的整体需要"
+        }
+      ]
+    }
+  ]
+}

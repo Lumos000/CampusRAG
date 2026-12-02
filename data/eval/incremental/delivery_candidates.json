@@ -1,0 +1,216 @@
+{
+  "split": "qualification_candidates",
+  "description": "在增强系统运行前固定原问题、人工检索改写和原文锚点。未通过固定基线门槛的题只保留作筛选记录。",
+  "cases": [
+    {
+      "id": "D-R01",
+      "candidate_group": "rewrite",
+      "question": "我们班的实验课总挤在同一天。学校在排本科课表时，对实验课和理论课怎么分到各天有说法吗？",
+      "reference_query": "本科课程安排管理办法，理论课与实验课每天如何分布？",
+      "required_evidence": [
+        {
+          "content_key": "5ec8e283ec2687e1b681072ed66cb38dbd6eea6d3cd5d935bc18f719fe777c4b",
+          "title": "南京邮电大学本科课程安排管理办法（修订）",
+          "url": "https://jwc.njupt.edu.cn/2024/0613/c1746a265658/page.htm",
+          "excerpt": "每天理论课与实验课学习量均衡分布"
+        }
+      ]
+    },
+    {
+      "id": "D-R02",
+      "candidate_group": "rewrite",
+      "question": "我已经本科毕业两年了，学校还能让我自己在机器上打申请出国用的成绩单吗，是否要找学院？",
+      "reference_query": "本科毕业两年办理出国成绩单，自助打印需要学院同意吗？",
+      "required_evidence": [
+        {
+          "content_key": "594c9efee605ccc7b3605156074408754fff06f62614cfe80af5249f533ec9f1",
+          "title": "南京邮电大学本科学生办理成绩单的暂行规定（修订）",
+          "url": "https://jwc.njupt.edu.cn/2021/0604/c1548a195395/page.htm",
+          "excerpt": "本科毕业不满 3 年学生出国成绩单经学院同意后"
+        }
+      ]
+    },
+    {
+      "id": "D-R03",
+      "candidate_group": "rewrite",
+      "question": "我走的是专转本，想了解学校推荐读研免笔试这条路，学校文件的推荐对象包含我这种本科生吗？",
+      "reference_query": "本科毕业生免试攻读研究生推免办法，推荐对象是否包括专转本？",
+      "required_evidence": [
+        {
+          "content_key": "2789ecc948e12742b389888815b3827b5d1f51fcae45050769f64bafcabc42cd",
+          "title": "南京邮电大学推荐优秀应届本科毕业生免试攻读研究生管理办法（修订）",
+          "url": "https://jwc.njupt.edu.cn/2025/0313/c1746a279481/page.psp",
+          "excerpt": "不含专升本、专转本、第二学士学位"
+        }
+      ]
+    },
+    {
+      "id": "D-R04",
+      "candidate_group": "rewrite",
+      "question": "借别的学校的书来南邮还，可以在图书馆的机器上直接操作吗？",
+      "reference_query": "南邮图书馆自助借还设备归还外馆图书的适用范围",
+      "required_evidence": [
+        {
+          "content_key": "de6157fd307c5b0788c686196e2a12413062c25f84bd35cf1120c11e9258163c",
+          "title": "自助服务",
+          "url": "http://lib.njupt.edu.cn/2023/0309/c16498a235116/page.htm",
+          "excerpt": "限于本地馆藏借还服务"
+        }
+      ]
+    },
+    {
+      "id": "D-R05",
+      "candidate_group": "rewrite",
+      "question": "当完兵之后接着回学校读书，学校给的学费优惠要办理时，申请是在返校前还是返校后交？",
+      "reference_query": "退役复学学生国家教育资助流程，学费减免申请什么时候提出？",
+      "required_evidence": [
+        {
+          "content_key": "26db8be3b6f32313173b69f0c8bdc840cc30fcc03c20d12f41381aaa578bfe4a",
+          "title": "服兵役学生国家教育资助申请流程",
+          "url": "https://xsc.njupt.edu.cn/_upload/article/files/4f/23/52b9125c48748eb03a9858eaa2df/e4606a8d-1427-4bbc-909b-e9f4bbf762ac.pdf",
+          "excerpt": "退役复学学生，到校一次性提出学费减免申请"
+        }
+      ]
+    },
+    {
+      "id": "D-R06",
+      "candidate_group": "rewrite",
+      "question": "学院报上去的网络课程，学校公布结果后还听取异议吗？校级立项什么时候才算确定？",
+      "reference_query": "在线开放课程建设，专家评审结果公示和课程立项的先后关系是什么？",
+      "required_evidence": [
+        {
+          "content_key": "de57bc776804f0dcad659ef7cee6631f9e8936fa9ab0b04fcfc9bbcff9fc6e56",
+          "title": "南京邮电大学在线开放课程建设应用与管理办法（修订）",
+          "url": "https://jwc.njupt.edu.cn/2024/0613/c1746a265644/page.htm",
+          "excerpt": "评审结果经公示无异议后予以立项"
+        }
+      ]
+    },
+    {
+      "id": "D-R07",
+      "candidate_group": "rewrite",
+      "question": "给多媒体教室打工的同学，设备柜钥匙能不能交给不负责设备的同学？",
+      "reference_query": "多媒体教室勤工助学协管员，可以把多媒体机柜钥匙转给无关人员吗？",
+      "required_evidence": [
+        {
+          "content_key": "883f7d0f5a5c25afad3b9be2cb4825b30b9bf37a7ae59b0c5a4d1edba46b2ba4",
+          "title": "南京邮电大学多媒体教室学生勤工助学管理办法",
+          "url": "https://jwc.njupt.edu.cn/2016/1128/c1746a46358/page.htm",
+          "excerpt": "不得将多媒体机柜钥匙转给其他无关人员"
+        }
+      ]
+    },
+    {
+      "id": "D-X01",
+      "candidate_group": "partial",
+      "question": "我在教学单位负责选书。请按《本科教材供应管理办法》《本科自编教材管理办法》《普通高等教育本科教材管理办法》，分别核对下学期用书的预订时段、任选课讲义的篇幅规定和境外版图书在境内影印的条件。",
+      "reference_query": "本科教材预订时段、自编教材任选课讲义篇幅、境外教材影印授权",
+      "required_evidence": [
+        {
+          "content_key": "2db87b1f8fa00b73ad07cfd50f850c182a990334f7fee957e6aa7acbe5e18405",
+          "title": "南京邮电大学本科教材供应管理办法 2024-04-26",
+          "url": "https://jwc.njupt.edu.cn/_upload/article/files/7d/c6/5d5c9f574ec2bdc36563ba2e416b/864b214c-a95d-4ee3-9f64-b618bac07f52.docx",
+          "excerpt": "每学期第11-13周左右预订下学期的教学用书"
+        },
+        {
+          "content_key": "ba2a75e935c14e11d2922461f35ecef66cf8393481b600d4c11d0b8c44fc110b",
+          "title": "南京邮电大学本科自编教材管理办法 2024-04-26",
+          "url": "https://jwc.njupt.edu.cn/_upload/article/files/7e/08/d82f1b3347b4af5c73999fbd9510/0cad6e2b-d3d4-40df-82e1-441c24ab7923.docx",
+          "excerpt": "校内开设的任选课，由任课教师编写的5～10万字以下的授课讲义"
+        },
+        {
+          "content_key": "5e5eea4da81b28fc07e46de1a6e395cf0106259b07d6575a39d29cc0028a9d4d",
+          "title": "南京邮电大学普通高等教育本科教材管理办法 2024-04-23",
+          "url": "https://jwc.njupt.edu.cn/_upload/article/files/a9/00/2814ed964422aa841db49618eb2d/5be4ca09-2eba-4783-bc40-be0ea7f92c1f.docx",
+          "excerpt": "经授权在境内影印或翻译出版的图书"
+        }
+      ]
+    },
+    {
+      "id": "D-X02",
+      "candidate_group": "partial",
+      "question": "准备出国访学，需要同时核对《本科生海外访学奖学金实施办法》的特等奖访学时长要求，以及《本科学生办理成绩单的暂行规定》中毕业两年后自助打印出国成绩单是否还要学院同意。",
+      "reference_query": "海外访学特等奖学金访学时长、本科毕业两年自助打印出国成绩单学院审批",
+      "required_evidence": [
+        {
+          "content_key": "f82168a6526025350e2d610ec3cab39f0609fb0e84215b420ff9dcb0b2874585",
+          "title": "关于发布《南京邮电大学本科生海外访学奖学金实施办法》的通知",
+          "url": "https://jwc.njupt.edu.cn/2016/0901/c1746a47342/page.htm",
+          "excerpt": "访学时间为三个月及以上"
+        },
+        {
+          "content_key": "594c9efee605ccc7b3605156074408754fff06f62614cfe80af5249f533ec9f1",
+          "title": "南京邮电大学本科学生办理成绩单的暂行规定（修订）",
+          "url": "https://jwc.njupt.edu.cn/2021/0604/c1548a195395/page.htm",
+          "excerpt": "本科毕业不满 3 年学生出国成绩单经学院同意后"
+        }
+      ]
+    },
+    {
+      "id": "D-X03",
+      "candidate_group": "partial",
+      "question": "我要应聘校内的多媒体教室协管岗。请按《本科学生勤工助学管理办法》和《多媒体教室学生勤工助学管理办法》，核对任职期间的时间上限和能否把设备柜钥匙交给无关人员。",
+      "reference_query": "本科生校内勤工助学每周每月时间上限、多媒体教室协管员机柜钥匙能否转交",
+      "required_evidence": [
+        {
+          "content_key": "c4a394dcbbfb91763744f0129a7121a064895a07d160dde41be6e1e1a5bf9389",
+          "title": "校学发〔2024〕6号本科学生勤工助学管理办法",
+          "url": "https://xsc.njupt.edu.cn/_upload/article/files/3c/92/c078c33945918f4a794899e4f642/a2b5f055-9415-4133-9198-ab49f728d17b.pdf",
+          "excerpt": "每周不超过8 小时，每月不超过40 小时"
+        },
+        {
+          "content_key": "883f7d0f5a5c25afad3b9be2cb4825b30b9bf37a7ae59b0c5a4d1edba46b2ba4",
+          "title": "南京邮电大学多媒体教室学生勤工助学管理办法",
+          "url": "https://jwc.njupt.edu.cn/2016/1128/c1746a46358/page.htm",
+          "excerpt": "不得将多媒体机柜钥匙转给其他无关人员"
+        }
+      ]
+    },
+    {
+      "id": "D-X04",
+      "candidate_group": "partial",
+      "question": "学院在编教学安排，同时申报校级在线课程。依据《本科课程安排管理办法》和《在线开放课程建设应用与管理办法》，分别看理论课实验课如何分配至每日，以及专家评审结果公示后如何正式立项。",
+      "reference_query": "理论课实验课每日学习量分布、在线开放课程评审结果公示及立项",
+      "required_evidence": [
+        {
+          "content_key": "5ec8e283ec2687e1b681072ed66cb38dbd6eea6d3cd5d935bc18f719fe777c4b",
+          "title": "南京邮电大学本科课程安排管理办法（修订）",
+          "url": "https://jwc.njupt.edu.cn/2024/0613/c1746a265658/page.htm",
+          "excerpt": "每天理论课与实验课学习量均衡分布"
+        },
+        {
+          "content_key": "de57bc776804f0dcad659ef7cee6631f9e8936fa9ab0b04fcfc9bbcff9fc6e56",
+          "title": "南京邮电大学在线开放课程建设应用与管理办法（修订）",
+          "url": "https://jwc.njupt.edu.cn/2024/0613/c1746a265644/page.htm",
+          "excerpt": "评审结果经公示无异议后予以立项"
+        }
+      ]
+    },
+    {
+      "id": "D-X05",
+      "candidate_group": "partial",
+      "question": "我在整理学院的企业奖学金工作清单。请从《“华为奖学金”评选办法》《“烽火通信奖学金”评选办法》《“共进电子奖学金”评选办法》中分别找出华为获奖材料抄送单位、烽火报学校前的审核公示环节、共进电子评审频率。",
+      "reference_query": "华为奖学金获奖材料抄送单位、烽火通信奖学金审核公示、共进电子奖学金评审频率",
+      "required_evidence": [
+        {
+          "content_key": "ecacd889df6edef41b1e11397379b3825773cdf073397fb73e8c63c536810541",
+          "title": "校学发〔2023〕18号“华为奖学金”评选办法",
+          "url": "https://xsc.njupt.edu.cn/_upload/article/files/77/5b/34723bd64172a76fb758881585a4/1d11816d-8144-4822-a482-7b4cf44d4404.pdf",
+          "excerpt": "获奖学生名单及材料抄送华为技术有限公司"
+        },
+        {
+          "content_key": "db3e7f07a61f6c6990714a9cea2e2ff48c966440baec04683d5aaeb171539424",
+          "title": "校学发〔2023〕17号“烽火通信奖学金”评选办法",
+          "url": "https://xsc.njupt.edu.cn/_upload/article/files/99/80/4469b1814ee7ae907a2bbe01faae/06a706b3-415d-4045-96e9-4719c6800be6.pdf",
+          "excerpt": "在年级评议，学院 审核并公示的基础上"
+        },
+        {
+          "content_key": "f7ae7e35e450938de670af5e94301daa9dec3f207226f8a98084379296b642fb",
+          "title": "校学发〔2023〕37号“共进电子奖学金”评选办法",
+          "url": "https://xsc.njupt.edu.cn/_upload/article/files/17/8a/bd95174145239ed7fd22a478dfb1/9de6d487-0775-4184-ab74-a4d1c5abec19.pdf",
+          "excerpt": "本奖学金每学年评审一次"
+        }
+      ]
+    }
+  ]
+}

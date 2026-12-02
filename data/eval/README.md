@@ -8,6 +8,11 @@
 | `campus_public/answers.csv` | 精简代码与资源包在干净目录恢复后的真实批量输出 |
 | `campus_public/verified_release.json` | 48 道校园题的人工核对参考，供适配器验证使用 |
 | `college_dataset_v3/cases.json` | 按来源内容键标注的检索题，不依赖分块 UUID |
+| `incremental/candidates.json` 和 `incremental/delivery_candidates.json` | 两轮候选标注，详见入组结果 |
+| `incremental/frozen_diagnostics.json` | 保留首测标注的 8 道历史诊断，FA01、FA02 后转作开发回归 |
+| `incremental/dialogues*.json` 和 `incremental/recovery_examples.json` | 多轮开发回归与恢复演示 |
+
+当前项目的验收口径、限制和真实资源上的实测见 [增量实现与验收](../../docs/incremental.md)。
 
 54 题由 48 道校园题加 6 道学分学时计算组成，均已用于开发回归，不是盲测。参考文件的旧运行摘要不作为当前效果声明，当前结果通过验证入口获取。
 

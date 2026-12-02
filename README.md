@@ -11,12 +11,12 @@
 - 代码包：从 GitHub 下载的源码 ZIP。
 - 资源包：从 [Hugging Face 资源仓库](https://huggingface.co/datasets/Lumos000/campus-rag) 下载 `campus-rag-resources.zip`，包含模型、LoRA 权重、数据库和索引。
 
-将代码包解压到一个目录，例如 `E:\CampusRAG`。找到 `app.py`，它所在的文件夹就是项目根目录。
+将代码包解压后，在包含 `app.py` 和 `pyproject.toml` 的目录打开 PowerShell。后续命令均从这个项目根目录运行。
 
-把资源包放入项目根目录，在该目录打开 PowerShell，执行：
+把资源包放入刚解压的项目根目录，在 PowerShell 执行以下命令。源码和资源包都带有相同的 `config/resources.json`，所以首次合并解压需要 `-Force`。
 
 ```powershell
-Expand-Archive .\campus-rag-resources.zip -DestinationPath .
+Expand-Archive -LiteralPath .\campus-rag-resources.zip -DestinationPath . -Force
 ```
 
 也可以使用解压软件。解压后应有以下目录结构：
@@ -42,10 +42,9 @@ CampusRAG/
 
 ## 2. 安装运行环境
 
-以下命令在 Windows 的 Anaconda Prompt 或已配置 Conda 的 PowerShell 中执行。将 `E:\CampusRAG` 替换为实际项目路径：
+在项目根目录的 Conda PowerShell 中执行：
 
 ```powershell
-cd E:\CampusRAG
 conda create -n campusrag python=3.11
 conda activate campusrag
 python -m pip install -e ".[lora]"
@@ -82,13 +81,12 @@ python app.py
 问题> 根据2026年本科招生章程，工科类优势学科专业的学费和住宿费预收标准分别是多少？
 ```
 
-程序会输出答案，有引用时还会显示参考资料。随后可继续输入下一道问题。输入 `exit` 并按回车退出。
+程序会输出答案和可用的参考资料。可继续提问，或在 `问题>` 提示处输入 `exit` 并按回车，返回 PowerShell。下面的 Web 和 MCP 启动命令分别对应独立入口，请按需选用。
 
-以后重新打开终端时，只需执行：
+以后从项目根目录打开终端时，激活同一个环境再启动：
 
 ```powershell
 conda activate campusrag
-cd E:\CampusRAG
 python app.py
 ```
 
@@ -116,18 +114,65 @@ python scripts/batch_answer.py --input questions.csv --output results.csv
 问题,答案,参考资料
 ```
 
-正式测试时，提交生成的 `results.csv` 即可。默认使用配套的校园数据库和数值规划 LoRA。
+生成的 `results.csv` 可单独交给评测方。默认使用配套的校园数据库和数值规划 LoRA。
 
 文件也可以放在其他位置，命令中填写完整路径，含空格的路径用双引号包住：
 
 ```powershell
-python scripts/batch_answer.py --input "D:\测试题\questions.csv" --output "D:\测试结果\results.csv"
+python scripts/batch_answer.py --input ".\测试题 示例\questions.csv" --output ".\测试结果 示例\results.csv"
 ```
 
 如需先使用项目附带的 54 道问题试运行，执行：
 
 ```powershell
-python scripts/batch_answer.py --input data/eval/campus_public/questions.csv --output sample_results.csv
+python scripts/batch_answer.py --input data/eval/campus_public/questions.csv --output .tmp/sample_results.csv
 ```
 
 附带的参考输出位于 `data/eval/campus_public/answers.csv`。
+
+## 6. 本机演示与评测
+
+原始兼容模式可直接运行 `python app.py`，也可安装 Web 扩展后启动本机界面。两种入口默认使用 NumPy，并加载随资源包提供的数值规划 LoRA。
+
+### Web 兼容模式
+
+在项目根目录激活前面安装项目时使用的 Conda 环境，先安装 Web 扩展。
+
+```powershell
+python -m pip install -e ".[lora,api]"
+```
+
+在同一个终端运行 `python -m pip show fastapi uvicorn` 确认两个包都显示版本，再启动服务。等待终端显示 `Application startup complete`。
+
+```powershell
+python -m campus_rag.api
+```
+
+退出时，在服务终端按一次 Ctrl+C，等待退出日志和 PowerShell 提示符。新建会话后，最近三轮保存在本地 `.tmp/campus-rag-runtime.db`，服务重启后可继续读取。[本地问答页](http://127.0.0.1:8000/)
+
+### Web 增强演示模式
+
+沿用已安装的 Web 扩展。如有兼容模式的 Web 服务正在运行，先在它的终端按 Ctrl+C，再生成配置副本并启动增强模式。
+
+```powershell
+python -c "import json; from pathlib import Path; p=Path('.tmp'); p.mkdir(exist_ok=True); c=json.loads(Path('config/settings.json').read_text(encoding='utf-8')); c['agentic_retrieval']=True; (p/'settings.demo.json').write_text(json.dumps(c,ensure_ascii=False,indent=2),encoding='utf-8')"
+python -m campus_rag.api --config .tmp/settings.demo.json
+```
+
+### 独立 MCP
+
+先在使用 MCP 的 Python 环境中安装扩展。
+
+```powershell
+python -m pip install -e ".[mcp]"
+```
+
+MCP 宿主可通过 stdio 启动 `python -m campus_rag.mcp_server`。如需验证工具及快照失效，直接运行下面的 SDK Client，它会启动自己的 Server。
+
+```powershell
+python scripts/check_mcp.py --check-resource-change --output .tmp/mcp-check.json
+```
+
+问答摘要保存在 `.tmp/cli-runs.jsonl` 或 CSV 同目录的 `.runs.jsonl`，页面可在回答下展开同类执行摘要。架构、API、可复现面试演示、真实实验和已知限制见 [增量实现与交付验收](docs/incremental.md)。
+
+默认配置使用 NumPy。FAISS 需单独安装 `.[faiss]` 并从资源包里的向量生成派生索引。当前数据规模的完整检索实测未观察到明显提速。随附 54 题用于开发回归，Agentic RAG 的独立恢复样本仍不足，跨文档回答可能较长。原文回退受已检索证据的覆盖范围限制。[实验口径与限制](docs/incremental.md#交付结论)

@@ -14,6 +14,8 @@ from campus_rag.config import load_settings
 from campus_rag.index import HybridIndex
 from campus_rag.rag import RAGService
 from campus_rag.rag.generator import TransformersGenerator
+from campus_rag.runs import append_run
+from campus_rag.config import ROOT
 
 
 def main() -> None:
@@ -24,7 +26,8 @@ def main() -> None:
     settings = load_settings(args.config)
     if args.no_adapter:
         settings = replace(settings, planner_adapter_path=None)
-    index = HybridIndex.load(settings.index_dir, settings.embedding_model, settings.reranker_model, settings.database_path)
+    index = HybridIndex.load(settings.index_dir, settings.embedding_model, settings.reranker_model,
+                             settings.database_path, dense_backend=settings.dense_backend)
     generator = TransformersGenerator(settings.generator_model, settings.max_context_tokens,
                                       planner_adapter_path=settings.planner_adapter_path)
     connection = sqlite3.connect(settings.database_path.resolve().as_uri() + '?mode=ro', uri=True)
@@ -35,7 +38,10 @@ def main() -> None:
             question = input("\n问题> ").strip()
             if question.lower() in {"exit", "quit", "q"}:
                 break
-            result = service.answer(question)
+            try:
+                result = service.answer(question)
+            finally:
+                append_run(ROOT / '.tmp' / 'cli-runs.jsonl', service.run_summary())
             print(f"\n{result.answer}")
             if result.references:
                 print("\n参考资料：")

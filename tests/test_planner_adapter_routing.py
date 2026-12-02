@@ -76,7 +76,9 @@ def test_official_entry_points_forward_adapter_switch(tmp_path, monkeypatch, ent
     settings = replace(settings, database_path=database,
                        planner_adapter_path=tmp_path / 'selected_adapter')
     monkeypatch.setattr(module, 'load_settings', lambda path: settings)
-    monkeypatch.setattr(module, 'HybridIndex', SimpleNamespace(load=lambda *args: object()))
+    monkeypatch.setattr(module, 'HybridIndex', SimpleNamespace(load=lambda *args, **kwargs: object()))
+    if entry != 'app.py':
+        monkeypatch.setattr(module, 'run_manifest', lambda *args: {})
     captured = []
 
     def generator(*args, **kwargs):
@@ -85,7 +87,8 @@ def test_official_entry_points_forward_adapter_switch(tmp_path, monkeypatch, ent
 
     monkeypatch.setattr(module, 'TransformersGenerator', generator)
     monkeypatch.setattr(module, 'RAGService', lambda *args: SimpleNamespace(
-        answer=lambda question: SimpleNamespace(answer='answer', references=[])))
+        answer=lambda question: SimpleNamespace(answer='answer', references=[]),
+        run_summary=lambda: {}))
     argv = [entry]
     if entry == 'app.py':
         monkeypatch.setattr('builtins.input', lambda prompt: 'exit')

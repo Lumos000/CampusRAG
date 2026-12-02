@@ -8,7 +8,7 @@ import re
 from bisect import bisect_left
 from decimal import Decimal, ROUND_HALF_UP, localcontext
 
-from campus_rag.types import CalculationResult, Evidence
+from campus_rag.types import CalculationResult, Evidence, QueryPlan
 
 
 def compact(text):
@@ -18,6 +18,78 @@ def compact(text):
 def number(value):
     value = Decimal(str(value))
     return format(value, 'f').rstrip('0').rstrip('.') if '.' in format(value, 'f') else format(value, 'f')
+
+
+def published_lookup(question, facts, period, source):
+    """Plan only uniquely bound published rates or parallel period limits."""
+    from campus_rag.rag.planner import operation_hint
+
+    body = compact(re.sub(r'《[^》]+》', '', question))
+    if (not source or operation_hint(body) != 'lookup'
+            or re.search(r'上浮|下调|折算|累计|连续|计算|调整|增加|减少|优惠|减免|比较|对比|例外|排除|不含|扣除|区间|差额|实际', body)):
+        return None
+    items = [fact for fact in facts.values()
+             if fact['source_title'] == source or compact(source) in compact(fact['source_title'])]
+    if len({fact['doc_id'] for fact in items}) != 1:
+        return None
+    for_person = re.search(r'每([人生])每(学年|年)', body)
+    cycles = list(dict.fromkeys(re.findall(r'每(?:周|月|天|学期|学年|年)', body)))
+    if for_person and re.search(r'多少元', body):
+        basis, cycle = for_person.groups()
+        measures = [r'学费', r'住宿费', r'奖励|奖金|奖学金', r'补贴|补助', r'津贴|酬金|薪酬']
+        requested = [pattern for pattern in measures if re.search(pattern, body)]
+        if len(requested) != 1:
+            return None
+        candidates = []
+        for fact in items:
+            scope = fact['scope']
+            subject = compact(fact['subject'])
+            direct_scope = scope.get('basis') == basis and scope.get('period_label') == cycle
+            per_person = fact['unit'] == f'元/{basis}' and scope.get('period') == '每'+cycle
+            if (re.search(requested[0], scope.get('context','')) and fact['comparison'] == 'eq'
+                    and len(subject) >= 2 and subject in body
+                    and not re.search(r'(?:非|不是)' + re.escape(subject), body)
+                    and ((fact['unit'] == '元' and direct_scope) or per_person)):
+                candidates.append(fact)
+        if len(candidates) != 1:
+            return None
+        selected = candidates
+    elif (2 <= len(cycles) <= 4 and re.search(r'各|分别', body)
+          and re.search(r'上限|最多|不(?:得)?超过', body) and (unit := re.search(r'多少(小时|分钟|天|次|学时)', body))):
+        selected = []
+        for cycle in cycles:
+            matches = [fact for fact in items if fact['scope'].get('period') == cycle
+                       and fact['unit'] == unit[1] and fact['comparison'] in {'lte','lt'}]
+            if len(matches) != 1:
+                return None
+            selected.append(matches[0])
+        subject = compact(selected[0]['subject']).replace('的', '')
+        if (len({fact['subject'] for fact in selected}) != 1
+                or not any(subject[i:i+3] in body for i in range(len(subject)-2))):
+            return None
+    else:
+        return None
+    steps = [{'id':f'v{i}', 'op':'lookup', 'fact_id':fact['fact_id']} for i,fact in enumerate(selected,1)]
+    if len(steps) > 1:
+        steps.append({'id':'result','op':'report','inputs':[step['id'] for step in steps]})
+    return QueryPlan(time_range=period, steps=steps, output=steps[-1]['id'])
+
+
+def render_published_lookup(details):
+    lines = []
+    for fact in details:
+        scope = fact['scope']
+        relation = {'lte':'不得超过','lt':'低于','eq':'为'}[fact['comparison']]
+        label = fact['subject'] + ('（'+scope['period']+'）' if scope.get('period') else '')
+        unit = fact['unit']
+        if scope.get('basis'):
+            unit += '/'+scope['basis']
+        if scope.get('period_label'):
+            unit += '·'+scope['period_label']
+        elif unit.endswith('/人') and scope.get('period') in {'每年','每学年'}:
+            unit += '·'+scope['period'][1:]
+        lines.append(f"{label}{relation}{number(fact['value'])}{unit}。")
+    return '\n'.join(lines)
 
 
 def _fact_heading(text):

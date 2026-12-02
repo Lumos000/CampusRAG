@@ -8,6 +8,7 @@ version = "0.1.0"
 description = "Offline campus RAG for Nanjing University of Posts and Telecommunications"
 requires-python = ">=3.10"
 dependencies = [
+  "accelerate>=0.34,<2",
   "beautifulsoup4>=4.12,<5",
   "lxml>=5,<7",
   "langgraph>=1,<2",
@@ -20,14 +21,25 @@ dependencies = [
   "sentence-transformers>=3,<6",
   "torch>=2.3,<3",
   "transformers>=4.51,<6",
+  "typing-extensions>=4.10,<5",
 ]
 
 [project.optional-dependencies]
-dev = ["pytest>=8,<10"]
+dev = ["pytest>=8,<10", "httpx>=0.27,<1"]
 lora = ["peft>=0.21,<0.22"]
+faiss = ["faiss-cpu>=1.9,<2"]
+api = ["fastapi>=0.115,<1", "starlette>=0.37.2,<2", "uvicorn>=0.30,<1"]
+mcp = ["mcp>=2.3,<3"]
+
+[project.scripts]
+campus-rag-api = "campus_rag.api:main"
+campus-rag-mcp = "campus_rag.mcp_server:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.package-data]
+campus_rag = ["demo.html", "demo.js"]
 
 [tool.pytest.ini_options]
 pythonpath = ["src"]

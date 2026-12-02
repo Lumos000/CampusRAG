@@ -119,7 +119,7 @@ def rebuild(baseline_db, baseline_clean, additional_clean, output, build_vectors
         raise ValueError('重建数据库检查未通过')
     if build_vectors:
         from campus_rag.index.hybrid import build_index
-        build_index(records, settings.index_dir, settings.embedding_model)
+        build_index(records, settings.index_dir, settings.embedding_model, dense_backend=settings.dense_backend)
     after = digest(baseline_db)
     report = {'baseline_database': str(baseline_db), 'baseline_sha256_before': before,
               'baseline_sha256_after': after, 'baseline_unchanged': before == after,

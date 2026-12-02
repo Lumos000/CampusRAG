@@ -214,6 +214,28 @@ class StructuredQueryEngine:
         scoped = [t for t in output if requested & set(t['business_scope'])] if requested else []
         return (exact or scoped or output)[:4]
 
+    def tables_covering_pair(self, doc_ids, left, right):
+        """Find tables with two named objects in one text column."""
+        if not doc_ids:
+            return []
+        placeholders = ','.join('?' for _ in doc_ids)
+        labels = {}
+        rows = self.connection.execute(
+            'SELECT DISTINCT t.id,col.id,c.raw_value FROM tables t '
+            'JOIN table_columns col ON col.table_id=t.id '
+            'JOIN table_cells c ON c.column_id=col.id '
+            'WHERE t.doc_id IN ('+placeholders+') AND col.data_type=? ORDER BY t.id,col.id',
+            (*doc_ids,'text'))
+        for table_id, column_id, value in rows:
+            if len(_award_alias(value)) >= 2 and (_object_mentioned(value,left) or _object_mentioned(value,right)):
+                labels.setdefault((table_id,column_id),[]).append(value)
+        matches = []
+        for (table_id,_), values in labels.items():
+            first, second = _mentioned_objects(values,left), _mentioned_objects(values,right)
+            if len(first)==len(second)==1 and first!=second:
+                matches.append(table_id)
+        return list(dict.fromkeys(matches))
+
     def execute_steps(self, plan, table_ids, question, facts=None):
         trace, used = [], []
         values = {}
@@ -580,13 +602,13 @@ class StructuredQueryEngine:
         if scope.get('clause') in excluded or (required and scope.get('clause') not in required):
             raise QuestionConstraintError('问题约束：fact_id条款与问题指定范围不符，应选择'+ '、'.join(sorted(required)))
         comparison = fact.get('comparison','eq')
-        upper = bool(re.search(r'上限|最高|最多|至多|不超过',question))
+        upper = bool(re.search(r'上限|最高|最多|至多|不(?:得)?超过',question))
         lower = bool(re.search(r'下限|最低|至少|不少于|不低于|门槛',question))
         if upper and not lower and comparison in {'gte','gt'}:
             raise QuestionConstraintError('问题约束：问题要求上限，不能选择下限fact_id')
         if lower and not upper and comparison in {'lte','lt'}:
             raise QuestionConstraintError('问题约束：问题要求下限，不能选择上限fact_id')
-        if comparison!='eq' and not re.search(r'上限|下限|最高|最低|至少|至多|不少于|不超过|不低于|门槛|标准|要求|界限',question):
+        if comparison!='eq' and not re.search(r'上限|下限|最高|最低|至少|至多|不少于|不(?:得)?超过|不低于|门槛|标准|要求|界限',question):
             raise ValueError('证据只提供界限或标准，缺少实际发生值，不能据此确定实际结果')
         if re.search(r'示例|例如|假设|举例',scope.get('context','')) and re.search(r'我|本人|个人',question) and not re.search(r'示例|例如|假设|举例|仅按|只按|只作',question):
             raise ValueError('公共资料中的示例不能代替个人实际计算条件')
@@ -773,7 +795,10 @@ class StructuredQueryEngine:
             or ('每人' in question and '标准' in question))
         rate_difference = (compare and person_basis and result['unit']=='元/人'
             and not re.search(r'总额|预算|合计|总计|总金额|共需',question))
-        target_unit = '元/人' if target and target[1]=='元' and rate_difference else target[1] if target else ''
+        rate_lookup = (final['op']=='lookup' and person_basis and result['unit']=='元/人'
+                       and not total and not compare and 'fact_id' in final
+                       and subject(result['details'][0]) in named)
+        target_unit = '元/人' if target and target[1]=='元' and (rate_difference or rate_lookup) else target[1] if target else ''
         if not target_unit and asks_total(question) and re.search(r'费|金额|预算|预收额|总额',question) and not re.search(r'占|百分比|比例|系数',question):
             target_unit = '元'
             if result['unit']!=target_unit:

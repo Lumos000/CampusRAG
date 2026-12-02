@@ -13,6 +13,7 @@ from campus_rag.config import load_settings
 from campus_rag.index import HybridIndex
 from campus_rag.rag import RAGService
 from campus_rag.rag.generator import TransformersGenerator
+from campus_rag.runs import append_run, run_manifest
 
 
 def _read_questions(path: Path) -> list[str]:
@@ -35,16 +36,25 @@ def main() -> None:
     settings = load_settings(args.config)
     if args.no_adapter:
         settings = replace(settings, planner_adapter_path=None)
-    index = HybridIndex.load(settings.index_dir, settings.embedding_model, settings.reranker_model, settings.database_path)
+    index = HybridIndex.load(settings.index_dir, settings.embedding_model, settings.reranker_model,
+                             settings.database_path, dense_backend=settings.dense_backend)
     generator = TransformersGenerator(settings.generator_model, settings.max_context_tokens,
                                       planner_adapter_path=settings.planner_adapter_path)
     connection = sqlite3.connect(settings.database_path.resolve().as_uri() + '?mode=ro', uri=True)
+    run_path = args.output.with_suffix('.runs.jsonl')
     try:
+        manifest_path = args.output.with_suffix('.manifest.json')
+        args.output.parent.mkdir(parents=True, exist_ok=True)
+        manifest_path.write_text(json.dumps(run_manifest(settings, args.input), ensure_ascii=False, indent=2), encoding='utf-8')
+        run_path.write_text('', encoding='utf-8')
         service = RAGService(settings, index, generator, connection)
         rows = []
         audits = []
         for question in _read_questions(args.input):
-            result = service.answer(question)
+            try:
+                result = service.answer(question)
+            finally:
+                append_run(run_path, service.run_summary())
             if args.audit_output:
                 audits.append({**asdict(result), 'diagnostics':service.last_diagnostics})
             rows.append({
